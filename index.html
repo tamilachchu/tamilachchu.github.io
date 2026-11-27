@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Early Tamil Print Database</title>
-<meta name="description" content="A bibliographical database of early Tamil printed books: titles, persons and firms, Madras, 1832–1840.">
+<meta name="description" content="A bibliographical database of early Tamil printed books: titles, persons and printing presses, Madras, 1832–1840.">
 <style>
 :root{
   --paper:#ffffff; --card:#ffffff; --ink:#231f1a; --muted:#6b6257; --rule:#d9cfbd;
@@ -110,11 +110,11 @@ footer{border-top:3px double var(--ink);padding:22px 0 40px;font-family:var(--sa
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#/">Early Tamil Print Database<small>Titles · Persons · Firms · <span id="span">Madras</span></small></a>
+    <a class="brand" href="#/">Early Tamil Print Database<small>Titles · Persons · Printing Presses · <span id="span">Madras</span></small></a>
     <nav id="nav">
       <a href="#/titles" data-k="title">Titles</a>
       <a href="#/persons" data-k="person">Persons</a>
-      <a href="#/firms" data-k="firm">Firms</a>
+      <a href="#/firms" data-k="firm">Printing Presses</a>
       <a href="#/about" data-k="about">About</a>
     </nav>
     <div class="gsearch"><input type="search" id="gq" placeholder="Search the database…" aria-label="Search the database" autocomplete="off"></div>
@@ -236,10 +236,10 @@ function home(){
   app.innerHTML =
   '<section class="hero"><p class="eyebrow">A bibliographical database</p>'+
   '<h1>Tamil books in print, '+years[0].y+'–'+years[years.length-1].y+'</h1>'+
-  '<p class="lede">Records of early printed editions of Tamil literary and devotional works, with the authors, editors and printing houses that brought them from palm leaf to print. Search across titles, persons and firms, or browse each index.</p>'+
+  '<p class="lede">Records of early printed editions of Tamil literary and devotional works, with the authors, editors and printing houses that brought them from palm leaf to print. Search across titles, persons and printing presses, or browse each index.</p>'+
   '<div class="searchbar"><input type="search" id="hq" placeholder="Search titles, names, presses…" aria-label="Search the database" autocomplete="off"><button type="button" id="hb">Search</button></div></section>'+
   '<div class="stats"><a href="#/titles"><b>'+R.length+'</b><span>Titles</span></a><a href="#/persons"><b>'+np+'</b><span>Persons</span></a>'+
-  '<a href="#/firms"><b>'+nf+'</b><span>Firms</span></a><a href="#/titles"><b>'+years.length+'</b><span>Years represented</span></a></div>'+
+  '<a href="#/firms"><b>'+nf+'</b><span>Printing Presses</span></a><a href="#/titles"><b>'+years.length+'</b><span>Years represented</span></a></div>'+
   '<div class="cols"><section><h2>Titles by year of publication</h2>'+
   '<div class="chart" role="img" aria-label="Bar chart of titles per year">'+years.map(function(d){
     return '<a href="#/titles?year='+d.y+'" title="'+d.y+': '+plural(d.n,"title")+'"><span>'+d.n+'</span><i style="height:'+Math.round(d.n/max*100)+'%"></i></a>';}).join("")+'</div>'+
@@ -258,7 +258,7 @@ function titles(p){
   app.innerHTML = '<p class="eyebrow">Database</p><h1>Titles</h1>'+
   '<div class="filters"><input type="search" id="q" placeholder="Search titles, names, presses… (diacritics not needed)" aria-label="Search titles" value="'+esc(p.q||"")+'">'+
   '<select id="fy" aria-label="Year"><option value="">All years</option>'+years.map(function(d){return '<option'+(String(d.y)===p.year?" selected":"")+'>'+d.y+'</option>';}).join("")+'</select>'+
-  '<select id="ff" aria-label="Firm"><option value="">All firms</option>'+firmNames.map(function(f){return '<option value="'+esc(f)+'">'+esc(f)+'</option>';}).join("")+'</select>'+
+  '<select id="ff" aria-label="Printing press"><option value="">All printing presses</option>'+firmNames.map(function(f){return '<option value="'+esc(f)+'">'+esc(f)+'</option>';}).join("")+'</select>'+
   '<select id="so" aria-label="Sort"><option value="year">Sort: year</option><option value="title">Sort: title</option><option value="author">Sort: author</option></select></div>'+
   '<p class="count"><span id="n"></span><a id="reset">Clear filters</a></p><div id="also"></div><div id="res"></div>';
   var q=document.getElementById("q"), fy=document.getElementById("fy"), ff=document.getElementById("ff"), so=document.getElementById("so");
@@ -276,7 +276,7 @@ function titles(p){
       var hit=function(n){var f=skey(n);return terms.every(function(t){return f.indexOf(t)>-1;});};
       var mp=Object.keys(persons).filter(hit).slice(0,8), mf=Object.keys(firms).filter(function(f){return f!==UNID&&hit(f);}).slice(0,5);
       if(mp.length) also+='<p class="also"><b>Persons</b> '+personLinks(mp)+'</p>';
-      if(mf.length) also+='<p class="also"><b>Firms</b> '+mf.map(firmLink).join("; ")+'</p>';
+      if(mf.length) also+='<p class="also"><b>Printing Presses</b> '+mf.map(firmLink).join("; ")+'</p>';
     }
     document.getElementById("also").innerHTML = also;
     document.getElementById("res").innerHTML = titleList(rows);
@@ -297,7 +297,7 @@ function title(id){
   row("Year of publication",'<a href="#/titles?year='+r.year+'">'+r.year+'</a>')+
   row("Author(s)",personLinks(r.authors))+
   row("Editor / publisher",personLinks(r.editors))+
-  row("Firm",firmLink(r.firm))+
+  row("Printing press",firmLink(r.firm))+
   row("Place of publication",r.place? esc(r.place)+(fold(r.place).indexOf("cennapattanam")>-1?" (Madras)":""):"")+
   '</dl><h2>As recorded in the source</h2><dl>'+
   row("Author statement",esc(r.author_recorded))+
@@ -311,7 +311,7 @@ function indexView(kind){
   var isP = kind==="person";
   var items = isP? Object.keys(persons).map(function(k){var p=persons[k];return {name:k,n:new Set(p.a.concat(p.e)).size,d:[p.a.length?"author":"",p.e.length?"editor":""].filter(Boolean).join(" · ")};})
                  : Object.keys(firms).filter(function(f){return f!==UNID;}).map(function(k){return {name:k,n:firms[k].t.length,d:""};});
-  app.innerHTML = '<p class="eyebrow">Database</p><h1>'+(isP?"Persons":"Firms")+'</h1>'+
+  app.innerHTML = '<p class="eyebrow">Database</p><h1>'+(isP?"Persons":"Printing Presses")+'</h1>'+
   '<p class="lede">'+(isP?"Authors, commentators, editors and publishers named in the title records.":"Printing houses and publishers named in the title records. Spelling variants of the same press are grouped under one heading.")+'</p>'+
   '<div class="filters"><input type="search" id="q" placeholder="Filter by name…" aria-label="Filter"><select id="so" aria-label="Sort"><option value="n">Sort: most titles</option><option value="a">Sort: A–Z</option></select></div>'+
   '<p class="count"><span id="n"></span></p><div id="res"></div>';
@@ -320,7 +320,7 @@ function indexView(kind){
     var ts = skey(q.value).split(/\s+/).filter(Boolean);
     var rows = items.filter(function(x){var f=skey(x.name);return ts.every(function(t){return f.indexOf(t)>-1;});});
     rows.sort(so.value==="a"? function(a,b){return fold(a.name).localeCompare(fold(b.name));} : function(a,b){return b.n-a.n || fold(a.name).localeCompare(fold(b.name));});
-    document.getElementById("n").textContent = plural(rows.length,isP?"person":"firm");
+    document.getElementById("n").textContent = isP? plural(rows.length,"person") : rows.length+" printing press"+(rows.length===1?"":"es");
     document.getElementById("res").innerHTML = rows.length? '<ul class="index">'+rows.map(function(x){
       return '<li><a href="#/'+kind+'/'+enc(x.name)+'">'+esc(x.name)+'</a><span>'+(x.d?x.d+" · ":"")+plural(x.n,"title")+'</span></li>';}).join("")+'</ul>' : '<p class="empty">No matches.</p>';
   }
@@ -340,22 +340,22 @@ function firm(name){
   var vars = Object.keys(f.v).filter(function(v){return v!==name;});
   var ps = {}; f.t.forEach(function(r){r.editors.forEach(function(n){ps[n]=(ps[n]||0)+1;});});
   var pl = Object.keys(ps).sort(function(a,b){return ps[b]-ps[a];});
-  app.innerHTML = '<p><a class="back" href="#/firms">← All firms</a></p><p class="eyebrow">Firm record</p><h1>'+esc(name)+'</h1>'+
+  app.innerHTML = '<p><a class="back" href="#/firms">← All printing presses</a></p><p class="eyebrow">Printing press record</p><h1>'+esc(name)+'</h1>'+
   (vars.length?'<p class="lede"><strong>Recorded as:</strong> '+vars.map(esc).join("; ")+'</p>':"")+
   (pl.length?'<h2>Associated editors and publishers</h2><ul class="index">'+pl.map(function(n){return '<li><a href="#/person/'+enc(n)+'">'+esc(n)+'</a><span>'+plural(ps[n],"title")+'</span></li>';}).join("")+'</ul>':"")+
   '<h2>Titles ('+f.t.length+')</h2>'+titleList(f.t.slice().sort(byYear));
 }
 function about(){
   app.innerHTML = '<div class="prose"><p class="eyebrow">About</p><h1>About this database</h1>'+
-  '<p>This database records '+R.length+' Tamil books printed between '+years[0].y+' and '+years[years.length-1].y+', nearly all at Cen̲n̲apaṭṭaṇam (Madras). Most were written, edited or commented on by Caravaṇapperumāḷaiyar, and the majority were issued from the Kalvi Viḷakkam press. Each <a href="#/titles">title</a> is linked to the <a href="#/persons">persons</a> who wrote, commented on or edited it and to the <a href="#/firms">firm</a> that printed it.</p>'+
+  '<p>This database records '+R.length+' Tamil books printed between '+years[0].y+' and '+years[years.length-1].y+', nearly all at Cen̲n̲apaṭṭaṇam (Madras). Most were written, edited or commented on by Caravaṇapperumāḷaiyar, and the majority were issued from the Kalvi Viḷakkam press. Each <a href="#/titles">title</a> is linked to the <a href="#/persons">persons</a> who wrote, commented on or edited it and to the <a href="#/firms">printing press</a> that printed it.</p>'+
   '<h2>Editorial method</h2>'+
   '<p>Every title record keeps the author, publishing-house and editor statements exactly as they appear in the source catalogue. Alongside these, three normalised fields make the linked indexes possible:</p>'+
   '<table><tr><th>Field</th><th>What was done</th></tr>'+
   '<tr><td>Persons</td><td>Multi-name statements were split into individuals. Inverted forms such as “Namaccivāyatēvar, Kukai” are kept as one name. Spelling variants of one person (e.g. Vicākapperumāḷaiyar / Vicākapperumāḷ Aiyar) share one heading.</td></tr>'+
-  '<tr><td>Firms</td><td>Variant spellings of the Kalvi Viḷakkam press (Kalviviḷakkavaccukkūṭam, Kalvi Viḷakkam Piras, Kalviviḷakka Accukkūṭam and others) are grouped under a single heading; the recorded form is shown on each title.</td></tr>'+
+  '<tr><td>Printing Presses</td><td>Variant spellings of the Kalvi Viḷakkam press (Kalviviḷakkavaccukkūṭam, Kalvi Viḷakkam Piras, Kalviviḷakka Accukkūṭam and others) are grouped under a single heading; the recorded form is shown on each title.</td></tr>'+
   '<tr><td>Notes</td><td>Records where the source looks inconsistent, or which duplicate another entry, carry a note rather than being silently changed or removed.</td></tr></table>'+
   '<p>These groupings are editorial judgements and remain open to revision.</p>'+
-  '<h2>Searching</h2><p>Search ignores diacritics, case and common spelling differences, so <em>saravana perumal</em> finds <em>Caravaṇapperumāḷaiyar</em> and <em>madurai</em> finds <em>Maturai</em>. Several words narrow the search. The search box at the top of every page searches titles, names, presses, places and years at once, and also lists matching persons and firms.</p>'+
+  '<h2>Searching</h2><p>Search ignores diacritics, case and common spelling differences, so <em>saravana perumal</em> finds <em>Caravaṇapperumāḷaiyar</em> and <em>madurai</em> finds <em>Maturai</em>. Several words narrow the search. The search box at the top of every page searches titles, names, presses, places and years at once, and also lists matching persons and printing presses.</p>'+
   '<h2>Project</h2><div class="bio"><img src="shibi-photo.jpeg" alt="Portrait of Shibi Laxman Kumaraperumal" width="200" onerror="this.remove()"><p>Shibi Laxman Kumaraperumal is a doctoral candidate in the Department of History, with collaborative affiliations in South Asian Studies and Book History and Print Culture. His dissertation examines the encounter between Tamil Pandits, colonial philology, and European scholarship of language from 1700 to 1900, and its impact on Tamil language and cultural history. By centering colonial philology, his work offers new insights into the history of Orientalist thought and modern linguistic identities in South Asia. His research interests include missionaries, translation studies, early modernity, empire studies, digital humanities, and cultural and intellectual history.</p></div><h2>Suggestions and feedback</h2><p>Corrections, suggestions and feedback are welcome. Please write to Shibi Laxman Kumaraperumal at <a href="mailto:shibi.kumaraperumal@mail.utoronto.ca">shibi.kumaraperumal@mail.utoronto.ca</a>.</p></div>';
 }
 function notFound(){app.innerHTML='<h1>Record not found</h1><p><a href="#/">Return to the home page</a></p>';}
