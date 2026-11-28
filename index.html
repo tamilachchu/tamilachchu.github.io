@@ -105,6 +105,32 @@ footer{border-top:3px double var(--ink);padding:22px 0 40px;font-family:var(--sa
   .record{padding:20px}
   .list li{grid-template-columns:48px 1fr}
 }
+.net-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:18px 0 22px;padding:12px 14px;border:1px solid var(--rule);background:#faf8f4}
+.net-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:var(--sans);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;border-radius:2px}
+.pill:hover{border-color:var(--ink)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.net-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+.net-box{border:1px solid var(--ink);background:#fff;padding:14px;overflow:hidden}
+.net-svg{width:100%;height:auto;display:block}
+.net-svg text{font-family:var(--sans);font-size:11px;fill:var(--ink);user-select:none}
+.net-svg .hdr{font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted);font-weight:600}
+.net-node{cursor:pointer;transition:opacity .15s}
+.net-edge{fill:none;stroke:var(--accent);transition:opacity .15s,stroke .15s;cursor:pointer}
+.net-panel{border:1px solid var(--ink);background:#fff;padding:18px 20px}
+.net-panel h2{margin:0 0 8px;font-size:1.2rem}
+.net-panel .eyebrow{margin-bottom:4px}
+.matrix-wrap{overflow-x:auto;border:1px solid var(--ink);background:#fff;margin-top:8px}
+.matrix{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.8rem}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:7px 9px}
+.matrix thead th{background:#faf8f4;text-align:left;vertical-align:bottom;font-weight:600;min-width:92px;max-width:140px;font-size:.74rem;line-height:1.25}
+.matrix thead th:first-child{position:sticky;left:0;z-index:2;min-width:190px;max-width:240px}
+.matrix tbody th{position:sticky;left:0;background:#fff;text-align:left;font-weight:600;z-index:1;white-space:nowrap}
+.matrix tbody tr:hover th,.matrix tbody tr:hover td{background:#faf5ee}
+.matrix td.c{text-align:center;font-weight:600;cursor:pointer;transition:outline .1s}
+.matrix td.c.zero{color:#c9bfb0;font-weight:400;cursor:default}
+.matrix td.c.sel{outline:2px solid var(--ink);outline-offset:-2px}
+@media (max-width:860px){.net-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -115,6 +141,7 @@ footer{border-top:3px double var(--ink);padding:22px 0 40px;font-family:var(--sa
       <a href="#/titles" data-k="title">Titles</a>
       <a href="#/persons" data-k="person">Persons</a>
       <a href="#/firms" data-k="firm">Printing Presses</a>
+      <a href="#/network" data-k="network">Networks</a>
       <a href="#/about" data-k="about">About</a>
     </nav>
     <div class="gsearch"><input type="search" id="gq" placeholder="Search the database…" aria-label="Search the database" autocomplete="off"></div>
@@ -232,7 +259,7 @@ function byYear(a,b){return a.year-b.year || a.title.localeCompare(b.title);}
 function home(){
   var max = Math.max.apply(null,years.map(function(d){return d.n;}));
   var np = Object.keys(persons).length, nf = Object.keys(firms).filter(function(f){return f!==UNID;}).length;
-  var top = Object.keys(persons).map(function(k){return persons[k];}).sort(function(a,b){return new Set(b.a.concat(b.e)).size-new Set(a.a.concat(a.e)).size;}).slice(0,6);
+  var top = Object.keys(persons).map(function(k){return persons[k];}).filter(function(p){return p.e.length>0;}).sort(function(a,b){return b.e.length-a.e.length || fold(a.name).localeCompare(fold(b.name));}).slice(0,6);
   app.innerHTML =
   '<section class="hero"><p class="eyebrow">A bibliographical database</p>'+
   '<h1>Tamil books in print, '+years[0].y+'–'+years[years.length-1].y+'</h1>'+
@@ -244,9 +271,9 @@ function home(){
   '<div class="chart" role="img" aria-label="Bar chart of titles per year">'+years.map(function(d){
     return '<a href="#/titles?year='+d.y+'" title="'+d.y+': '+plural(d.n,"title")+'"><span>'+d.n+'</span><i style="height:'+Math.round(d.n/max*100)+'%"></i></a>';}).join("")+'</div>'+
   '<div class="chart-x">'+years.map(function(d){return '<span>'+d.y+'</span>';}).join("")+'</div></section>'+
-  '<section><h2>Most frequent persons</h2><ul class="index">'+top.map(function(p){
-    return '<li><a href="#/person/'+enc(p.name)+'">'+esc(p.name)+'</a><span>'+plural(new Set(p.a.concat(p.e)).size,"title")+'</span></li>';}).join("")+
-  '</ul><p><a class="back" href="#/persons">All persons →</a></p></section></div>';
+  '<section><h2>Most active editors &amp; publishers</h2><ul class="index">'+top.map(function(p){
+    return '<li><a href="#/person/'+enc(p.name)+'">'+esc(p.name)+'</a><span>'+plural(p.e.length,"title")+'</span></li>';}).join("")+
+  '</ul><p><a class="back" href="#/persons?role=editor">All editors &amp; publishers →</a> · <a class="back" href="#/network">Print network →</a></p></section></div>';
   var hq=document.getElementById("hq");
   function goSearch(){go("/titles?q="+enc(hq.value));}
   document.getElementById("hb").onclick=goSearch;
@@ -307,24 +334,32 @@ function title(id){
   '<div class="pager"><span>'+(prev?'<a href="#/title/'+prev.id+'">← Previous record</a>':"")+'</span><span>'+(next?'<a href="#/title/'+next.id+'">Next record →</a>':"")+'</span></div>';
 }
 
-function indexView(kind){
-  var isP = kind==="person";
-  var items = isP? Object.keys(persons).map(function(k){var p=persons[k];return {name:k,n:new Set(p.a.concat(p.e)).size,d:[p.a.length?"author":"",p.e.length?"editor":""].filter(Boolean).join(" · ")};})
+function indexView(kind, params){
+  var isP = kind==="person", initRole = (isP && params && params.role) || "";
+  var items = isP? Object.keys(persons).map(function(k){var p=persons[k];return {name:k,n:new Set(p.a.concat(p.e)).size,edN:p.e.length,auN:p.a.length,isEd:p.e.length>0,isAu:p.a.length>0,d:[p.e.length?"editor/publisher":"",p.a.length?"author":""].filter(Boolean).join(" · ")};})
                  : Object.keys(firms).filter(function(f){return f!==UNID;}).map(function(k){return {name:k,n:firms[k].t.length,d:""};});
   app.innerHTML = '<p class="eyebrow">Database</p><h1>'+(isP?"Persons":"Printing Presses")+'</h1>'+
-  '<p class="lede">'+(isP?"Authors, commentators, editors and publishers named in the title records.":"Printing houses and publishers named in the title records. Spelling variants of the same press are grouped under one heading.")+'</p>'+
-  '<div class="filters"><input type="search" id="q" placeholder="Filter by name…" aria-label="Filter"><select id="so" aria-label="Sort"><option value="n">Sort: most titles</option><option value="a">Sort: A–Z</option></select></div>'+
+  '<p class="lede">'+(isP?"Editors, publishers, authors and commentators named in the title records.":"Printing houses and publishers named in the title records. Spelling variants of the same press are grouped under one heading.")+'</p>'+
+  '<div class="filters"><input type="search" id="q" placeholder="Filter by name…" aria-label="Filter">'+
+  (isP?'<select id="rf" aria-label="Role"><option value="">All roles</option><option value="editor"'+(initRole==="editor"?" selected":"")+'>Editors / Publishers</option><option value="author"'+(initRole==="author"?" selected":"")+'>Authors / Commentators</option></select>':"")+
+  '<select id="so" aria-label="Sort"><option value="n">Sort: most titles</option><option value="a">Sort: A–Z</option></select></div>'+
   '<p class="count"><span id="n"></span></p><div id="res"></div>';
-  var q=document.getElementById("q"), so=document.getElementById("so");
+  var q=document.getElementById("q"), rf=document.getElementById("rf"), so=document.getElementById("so");
   function run(){
-    var ts = skey(q.value).split(/\s+/).filter(Boolean);
-    var rows = items.filter(function(x){var f=skey(x.name);return ts.every(function(t){return f.indexOf(t)>-1;});});
-    rows.sort(so.value==="a"? function(a,b){return fold(a.name).localeCompare(fold(b.name));} : function(a,b){return b.n-a.n || fold(a.name).localeCompare(fold(b.name));});
+    var ts = skey(q.value).split(/\s+/).filter(Boolean), role = rf? rf.value : "";
+    var rows = items.filter(function(x){
+      var f=skey(x.name);
+      if(isP && role==="editor" && !x.isEd) return false;
+      if(isP && role==="author" && !x.isAu) return false;
+      return ts.every(function(t){return f.indexOf(t)>-1;});
+    });
+    var cnt = function(x){return (isP && role==="editor")? x.edN : (isP && role==="author")? x.auN : x.n;};
+    rows.sort(so.value==="a"? function(a,b){return fold(a.name).localeCompare(fold(b.name));} : function(a,b){return cnt(b)-cnt(a) || fold(a.name).localeCompare(fold(b.name));});
     document.getElementById("n").textContent = isP? plural(rows.length,"person") : rows.length+" printing press"+(rows.length===1?"":"es");
     document.getElementById("res").innerHTML = rows.length? '<ul class="index">'+rows.map(function(x){
-      return '<li><a href="#/'+kind+'/'+enc(x.name)+'">'+esc(x.name)+'</a><span>'+(x.d?x.d+" · ":"")+plural(x.n,"title")+'</span></li>';}).join("")+'</ul>' : '<p class="empty">No matches.</p>';
+      return '<li><a href="#/'+kind+'/'+enc(x.name)+'">'+esc(x.name)+'</a><span>'+(x.d?x.d+" · ":"")+plural(cnt(x),"title")+'</span></li>';}).join("")+'</ul>' : '<p class="empty">No matches.</p>';
   }
-  q.oninput=so.onchange=run; run();
+  q.oninput=so.onchange=run; if(rf) rf.onchange=run; run();
 }
 
 function person(name){
@@ -344,6 +379,177 @@ function firm(name){
   (vars.length?'<p class="lede"><strong>Recorded as:</strong> '+vars.map(esc).join("; ")+'</p>':"")+
   (pl.length?'<h2>Associated editors and publishers</h2><ul class="index">'+pl.map(function(n){return '<li><a href="#/person/'+enc(n)+'">'+esc(n)+'</a><span>'+plural(ps[n],"title")+'</span></li>';}).join("")+'</ul>':"")+
   '<h2>Titles ('+f.t.length+')</h2>'+titleList(f.t.slice().sort(byYear));
+}
+function network(){
+  var state = {view:"graph", role:"editor", min:1, sel:null};
+  app.innerHTML = '<p class="eyebrow">Visual &amp; Analytical Tool</p><h1>Print Agents: Editors, Publishers &amp; Presses</h1>'+
+  '<p class="lede">Projecting the 19th-century editors and publishers who brought Tamil manuscripts into print—and the printing presses they worked with. Click any person, press, or link to see the titles and classical authors they brought to press.</p>'+
+  '<div class="net-bar"><div class="net-pills" id="v-pills">'+
+  '<button type="button" class="pill on" data-v="graph">Network Graph</button>'+
+  '<button type="button" class="pill" data-v="matrix">Collaboration Matrix</button></div>'+
+  '<div class="net-pills" id="r-pills">'+
+  '<button type="button" class="pill on" data-r="editor">Editors / Publishers</button>'+
+  '<button type="button" class="pill" data-r="all">All roles</button>'+
+  '<button type="button" class="pill" data-r="author">Authors / Commentators</button>'+
+  '<select id="nmin" aria-label="Minimum shared titles"><option value="1">All connections (1+)</option><option value="2">Repeated (2+ titles)</option></select></div></div>'+
+  '<div id="net-body"></div>';
+
+  function buildData(){
+    var edges = {}, pTot = {}, fTot = {};
+    R.forEach(function(r){
+      if(r.firm===UNID) return;
+      var plist = state.role==="author"? r.authors : state.role==="editor"? r.editors : Array.from(new Set(r.authors.concat(r.editors)));
+      plist.forEach(function(p){
+        var k = p+"\t"+r.firm;
+        if(!edges[k]) edges[k] = {p:p, f:r.firm, rows:[]};
+        edges[k].rows.push(r);
+      });
+    });
+    var list = Object.keys(edges).map(function(k){return edges[k];}).filter(function(e){return e.rows.length>=state.min;});
+    list.forEach(function(e){
+      pTot[e.p] = (pTot[e.p]||0) + e.rows.length;
+      fTot[e.f] = (fTot[e.f]||0) + e.rows.length;
+    });
+    var ps = Object.keys(pTot).sort(function(a,b){return pTot[b]-pTot[a] || fold(a).localeCompare(fold(b));});
+    var fs = Object.keys(fTot).sort(function(a,b){return fTot[b]-fTot[a] || fold(a).localeCompare(fold(b));});
+    var maxW = list.reduce(function(m,e){return Math.max(m,e.rows.length);},1);
+    return {edges:edges, list:list, ps:ps, fs:fs, pTot:pTot, fTot:fTot, maxW:maxW};
+  }
+
+  function renderInspector(data){
+    var box = document.getElementById("net-inspect");
+    if(!box) return;
+    if(!state.sel){
+      var topE = data.list.slice().sort(function(a,b){return b.rows.length-a.rows.length;})[0];
+      box.innerHTML = '<p class="eyebrow">Inspector</p><h2>Select a node or connection</h2>'+
+      '<p>Click any <strong>person</strong>, <strong>printing press</strong>, or <strong>curved link</strong> on the graph (or any cell in the matrix) to view the exact titles connecting them.</p>'+
+      (topE?'<p class="note"><strong>Strongest link:</strong> <a href="#/person/'+enc(topE.p)+'">'+esc(topE.p)+'</a> &amp; <a href="#/firm/'+enc(topE.f)+'">'+esc(topE.f)+'</a> ('+plural(topE.rows.length,"title")+').</p>':"");
+      return;
+    }
+    var s = state.sel, rows = [], heading = "", sub = "";
+    if(s.type==="person"){
+      heading = '<a href="#/person/'+enc(s.p)+'">'+esc(s.p)+'</a>';
+      sub = "Person · "+plural(data.pTot[s.p]||0,"linked title");
+      data.list.forEach(function(e){if(e.p===s.p) rows=rows.concat(e.rows);});
+    } else if(s.type==="firm"){
+      heading = '<a href="#/firm/'+enc(s.f)+'">'+esc(s.f)+'</a>';
+      sub = "Printing press · "+plural(data.fTot[s.f]||0,"linked title");
+      data.list.forEach(function(e){if(e.f===s.f) rows=rows.concat(e.rows);});
+    } else {
+      heading = '<a href="#/person/'+enc(s.p)+'">'+esc(s.p)+'</a> × <a href="#/firm/'+enc(s.f)+'">'+esc(s.f)+'</a>';
+      var e = data.edges[s.p+"\t"+s.f];
+      rows = e? e.rows.slice() : [];
+      sub = "Collaboration · "+plural(rows.length,"shared title");
+    }
+    var seen = {}; rows = rows.filter(function(r){if(seen[r.id])return false; seen[r.id]=1; return true;}).sort(byYear);
+    var authSet = {}; rows.forEach(function(r){r.authors.forEach(function(a){authSet[a]=1;});});
+    var authList = Object.keys(authSet);
+    var authNote = (state.role!=="author" && authList.length)? '<p class="also"><b>Authors brought to print</b> '+personLinks(authList.slice(0,12))+(authList.length>12?' <em>(+'+(authList.length-12)+' more)</em>':"")+'</p>' : "";
+    box.innerHTML = '<p class="eyebrow">'+sub+'</p><h2>'+heading+'</h2>'+authNote+titleList(rows);
+  }
+
+  function shortLabel(s,max){return s.length>max? s.slice(0,max-1)+"…" : s;}
+
+  function draw(){
+    var data = buildData(), body = document.getElementById("net-body");
+    if(!data.list.length){
+      body.innerHTML = '<p class="empty">No collaborations match the current filter.</p>';
+      return;
+    }
+    if(state.view==="graph"){
+      var rowH = 36, padTop = 38, padBot = 24;
+      var nLeft = data.ps.length, nRight = data.fs.length;
+      var H = Math.max(320, Math.max(nLeft, nRight)*rowH + padTop + padBot);
+      var W = 720, xL = 235, xR = 475;
+      var yL = function(i){return padTop + (nLeft===1? (H-padTop-padBot)/2 : i*((H-padTop-padBot)/(nLeft-1)));};
+      var yR = function(i){return padTop + (nRight===1? (H-padTop-padBot)/2 : i*((H-padTop-padBot)/(nRight-1)));};
+      var pIdx = {}, fIdx = {};
+      data.ps.forEach(function(p,i){pIdx[p]=i;});
+      data.fs.forEach(function(f,i){fIdx[f]=i;});
+
+      var isSelEdge = function(e){
+        if(!state.sel) return true;
+        if(state.sel.type==="person") return e.p===state.sel.p;
+        if(state.sel.type==="firm") return e.f===state.sel.f;
+        return e.p===state.sel.p && e.f===state.sel.f;
+      };
+      var svg = '<svg class="net-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bipartite collaboration network between persons and printing presses">';
+      svg += '<text class="hdr" x="'+(xL-8)+'" y="18" text-anchor="end">Persons ('+nLeft+')</text>';
+      svg += '<text class="hdr" x="'+(xR+8)+'" y="18" text-anchor="start">Printing Presses ('+nRight+')</text>';
+
+      data.list.forEach(function(e){
+        var y1 = yL(pIdx[e.p]), y2 = yR(fIdx[e.f]), cx = (xL+xR)/2;
+        var w = 1.2 + (e.rows.length/data.maxW)*5.5;
+        var active = isSelEdge(e);
+        var op = state.sel? (active?0.85:0.08) : (0.28 + (e.rows.length/data.maxW)*0.45);
+        svg += '<path class="net-edge" data-ep="'+esc(e.p)+'" data-ef="'+esc(e.f)+'" d="M'+xL+','+y1+' C'+cx+','+y1+' '+cx+','+y2+' '+xR+','+y2+'" stroke-width="'+w.toFixed(1)+'" stroke-opacity="'+op.toFixed(2)+'"><title>'+esc(e.p)+' ↔ '+esc(e.f)+' ('+plural(e.rows.length,"title")+')</title></path>';
+      });
+
+      data.ps.forEach(function(p,i){
+        var y = yL(i), r = 4 + Math.min(7, Math.sqrt(data.pTot[p])*1.5);
+        var dim = state.sel && ((state.sel.type==="person"&&state.sel.p!==p) || (state.sel.type==="edge"&&state.sel.p!==p) || (state.sel.type==="firm"&&!data.edges[p+"\t"+state.sel.f]));
+        svg += '<g class="net-node" data-np="'+esc(p)+'" opacity="'+(dim?"0.28":"1")+'">'+
+               '<circle cx="'+xL+'" cy="'+y+'" r="'+r.toFixed(1)+'" fill="#231f1a"/>'+
+               '<text x="'+(xL-r-6)+'" y="'+(y+4)+'" text-anchor="end">'+esc(shortLabel(p,30))+' ('+data.pTot[p]+')</text></g>';
+      });
+      data.fs.forEach(function(f,i){
+        var y = yR(i), r = 4.5 + Math.min(8, Math.sqrt(data.fTot[f])*1.5);
+        var dim = state.sel && ((state.sel.type==="firm"&&state.sel.f!==f) || (state.sel.type==="edge"&&state.sel.f!==f) || (state.sel.type==="person"&&!data.edges[state.sel.p+"\t"+f]));
+        svg += '<g class="net-node" data-nf="'+esc(f)+'" opacity="'+(dim?"0.28":"1")+'">'+
+               '<rect x="'+(xR-r).toFixed(1)+'" y="'+(y-r).toFixed(1)+'" width="'+(r*2).toFixed(1)+'" height="'+(r*2).toFixed(1)+'" rx="2" fill="#8c2f1b"/>'+
+               '<text x="'+(xR+r+6)+'" y="'+(y+4)+'" text-anchor="start">'+esc(shortLabel(f,28))+' ('+data.fTot[f]+')</text></g>';
+      });
+      svg += '</svg>';
+
+      body.innerHTML = '<div class="net-grid"><div class="net-box">'+svg+'</div><div class="net-panel" id="net-inspect"></div></div>';
+      Array.prototype.forEach.call(body.querySelectorAll("[data-np]"),function(el){
+        el.onclick = function(){var p=el.getAttribute("data-np"); state.sel = (state.sel&&state.sel.type==="person"&&state.sel.p===p)?null:{type:"person",p:p}; draw();};
+      });
+      Array.prototype.forEach.call(body.querySelectorAll("[data-nf]"),function(el){
+        el.onclick = function(){var f=el.getAttribute("data-nf"); state.sel = (state.sel&&state.sel.type==="firm"&&state.sel.f===f)?null:{type:"firm",f:f}; draw();};
+      });
+      Array.prototype.forEach.call(body.querySelectorAll("[data-ep]"),function(el){
+        el.onclick = function(){var p=el.getAttribute("data-ep"), f=el.getAttribute("data-ef"); state.sel = {type:"edge",p:p,f:f}; draw();};
+      });
+      renderInspector(data);
+    } else {
+      var tbl = '<div class="matrix-wrap"><table class="matrix"><thead><tr><th>Person \\ Printing Press</th>'+
+        data.fs.map(function(f){return '<th><a href="#/firm/'+enc(f)+'">'+esc(f)+'</a></th>';}).join("")+'</tr></thead><tbody>';
+      data.ps.forEach(function(p){
+        tbl += '<tr><th><a href="#/person/'+enc(p)+'">'+esc(p)+'</a></th>';
+        data.fs.forEach(function(f){
+          var e = data.edges[p+"\t"+f], n = e? e.rows.length : 0;
+          var bg = n? 'background:rgba(140,47,27,'+(0.12 + (n/data.maxW)*0.68).toFixed(2)+');color:'+(n/data.maxW>0.55?"#fff":"var(--ink)") : "";
+          var isSel = state.sel && state.sel.type==="edge" && state.sel.p===p && state.sel.f===f;
+          tbl += '<td class="c'+(n?"":" zero")+(isSel?" sel":"")+'"'+(n?' data-mp="'+esc(p)+'" data-mf="'+esc(f)+'" style="'+bg+'" title="'+esc(p)+' × '+esc(f)+': '+plural(n,"title")+'"':"")+'>'+(n||"·")+'</td>';
+        });
+        tbl += '</tr>';
+      });
+      tbl += '</tbody></table></div><div class="net-panel" id="net-inspect" style="margin-top:20px"></div>';
+      body.innerHTML = tbl;
+      Array.prototype.forEach.call(body.querySelectorAll("td[data-mp]"),function(td){
+        td.onclick = function(){state.sel = {type:"edge",p:td.getAttribute("data-mp"),f:td.getAttribute("data-mf")}; draw();};
+      });
+      renderInspector(data);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#v-pills .pill"),function(b){
+    b.onclick = function(){
+      state.view = b.getAttribute("data-v");
+      Array.prototype.forEach.call(document.querySelectorAll("#v-pills .pill"),function(x){x.classList.toggle("on",x===b);});
+      draw();
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#r-pills .pill"),function(b){
+    b.onclick = function(){
+      state.role = b.getAttribute("data-r"); state.sel = null;
+      Array.prototype.forEach.call(document.querySelectorAll("#r-pills .pill"),function(x){x.classList.toggle("on",x===b);});
+      draw();
+    };
+  });
+  document.getElementById("nmin").onchange = function(e){state.min = parseInt(e.target.value,10)||1; state.sel = null; draw();};
+  draw();
 }
 function about(){
   app.innerHTML = '<div class="prose"><p class="eyebrow">About</p><h1>About this database</h1>'+
@@ -375,10 +581,11 @@ function render(path){
   if(!a) home();
   else if(a==="titles") titles(params);
   else if(a==="title") title(b);
-  else if(a==="persons") indexView("person");
+  else if(a==="persons") indexView("person", params);
   else if(a==="person") person(b);
   else if(a==="firms") indexView("firm");
   else if(a==="firm") firm(b);
+  else if(a==="network") network();
   else if(a==="about") about();
   else notFound();
 }
