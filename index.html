@@ -17,7 +17,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
 header.site{border-bottom:3px double var(--ink);background:var(--card)}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;padding-top:18px;padding-bottom:14px}
 .brand{font-size:1.35rem;font-weight:700;letter-spacing:.01em;color:var(--ink);text-decoration:none}
@@ -131,6 +131,25 @@ footer{border-top:3px double var(--ink);padding:22px 0 40px;font-family:var(--sa
 .matrix td.c.zero{color:#c9bfb0;font-weight:400;cursor:default}
 .matrix td.c.sel{outline:2px solid var(--ink);outline-offset:-2px}
 @media (max-width:860px){.net-grid{grid-template-columns:1fr}}
+.tp-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:24px;align-items:start;margin-top:14px}
+.record-split{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start;margin-top:18px}
+.record-split .tp-side{display:flex;flex-direction:column;gap:16px}
+.record-split .tp-side h2{margin:0 0 8px}
+.record-split .record-meta dl:first-child{margin-top:0}
+.tp-img{margin:0;border:1px solid var(--rule);background:#faf8f4;padding:10px}
+.tp-img img{width:100%;height:auto;display:block}
+.tp-img figcaption{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:8px;text-align:center}
+.tp-box{border:1px solid var(--rule);background:#faf8f4;padding:16px 18px}
+.tp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tp-text{white-space:pre-line;font-size:.98rem;line-height:1.65;margin:0}
+.tp-text.ta{font-size:1.05rem;line-height:1.75}
+.tp-sub{font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.tp-sub:first-child{margin-top:0}
+.person-meta{border:1px solid var(--rule);background:#faf8f4;padding:12px 18px;margin:14px 0 22px}
+.person-meta dl{margin:0;border-top:0}
+.person-meta dt,.person-meta dd{padding:7px 0}
+.person-meta tr:last-child, .person-meta dd:last-of-type, .person-meta dt:last-of-type{border-bottom:0}
+@media (max-width:860px){.tp-grid,.record-split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -152,53 +171,60 @@ footer{border-top:3px double var(--ink);padding:22px 0 40px;font-family:var(--sa
 
 <!-- The database. Regenerated from the private working file with build.py. -->
 <script type="text/plain" id="embedded-data">
-id	year	title	author_recorded	publisher_recorded	editor_recorded	place	authors	editors	firm	note	publishers	supervising_editors	commentators	patrons	edition_type
-T001	1832	Tur̲aimaṅkalam Civappirakācacuvamikaḷ aruḷicceyta Pal̲amalaiyantāti: Tirucentin̲irōṭṭaka yamakavantāti: mūla pāṭam	Civappirakācar	Vivēkakkalviccālai	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Civappirakācar	Caravaṇapperumāḷaiyar	Vivēkakkalviccālai						
-T002	1832	Tiruppukalūrantāti: mūlapāṭam	Ner̲kun̲r̲aivāṇa Mutaliyār	[publisher not identified]	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ner̲kun̲r̲aivāṇa Mutaliyār	Caravaṇapperumāḷaiyar							
-T003	1833	Aruṇakiriyantāti mūlapāṭam	Namaccivāyatēvar, Kukai	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Namaccivāyatēvar, Kukai	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T004	1833	Vākkuṇṭām, Nalval̲i, Nan̲n̲er̲i	Auvaiyār, Caravaṇapperumāḷaiyar	[publisher not identified]		Cen̲n̲apaṭṭaṇam	Auvaiyār								
-T005	1834	Tirumurukār̲r̲uppaṭai: mūlapāṭam / Tiruttaṇikai Nakkīrar	Nakkīrar, Naccin̲ārkkin̲iyar, Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nakkīrar; Naccin̲ārkkin̲iyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T006	1834	Tiruvaruṇaikkalampakam: mūlapāṭam	Ellappa Nāvalar, Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ellappa Nāvalar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T007	1835	Kantaralaṅkāram	Aruṇakirinātar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Aruṇakirinātar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						First edition
-T008	1835	Tiruñān̲acampantacuvāmikaḷuṭaiya aruḷper̲r̲a Kaṇṇuṭaiya Vaḷḷalār aruḷicceyta Mayāpiralāpamum. Ar̲upattumūn̲r̲u nāyan̲māriloruvarākiya Aiyaṭikaḷ Kāṭavarkōnāyan̲ār aruḷicceyta Ksēttirat tiruveṇpāvum	Kaṇṇuṭaiya Vaḷḷalār, Aiyaṭikaḷ Kāṭavarkō Nāyan̲ār	Kalviviḷakkavaccukkūṭam	Campanta Caraṇālaya Svāmikaḷ. Kumarappa Mutaliyār, Cāram	Cen̲n̲apaṭṭaṇam	Kaṇṇuṭaiya Vaḷḷalār; Aiyaṭikaḷ Kāṭavarkō Nāyan̲ār	Campanta Caraṇālaya Svāmikaḷ; Kumarappa Mutaliyār, Cāram	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T009	1835	Aḷavaippeyart tokuti.	Caravaṇapperumāḷaiyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T010	1836	Tiruviriñcaimurukan̲ piḷḷaittamil̲	Mārkkacakāyatēvar, Varakavi	Aruṇācalatēcikar	Caravaṇapperumāḷaiyar		Mārkkacakāyatēvar, Varakavi	Caravaṇapperumāḷaiyar	Aruṇācalatēcikar	No place of publication recorded in the source.					
-T011	1836	Tirukkaruvaik kalittur̲aiyantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T012	1836	Veṇpāvantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T013	1836	Tirukkaruvaip patir̲r̲uppattantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T014	1836	Caturakiri ar̲appaḷīcuracatakam	Ampalavāṇak Kavirāyar, Cupparāyavaiyar (Muttuccitamparavaiyar)	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar, Cupparāyavaiyar	Cen̲n̲apaṭṭaṇam	Ampalavāṇak Kavirāyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)		Cupparāyavaiyar (Muttuccitamparavaiyar)				
-T016	1836	Tiruvācakam / Cupparāyavaiyar	Māṇikkavācakar, Cupparāyavaiyar, Cuntara Mutaliyār	Paṭṭāmpākkam Mēlaimaṭam Muttuccitamparavaiyar.	Kalviviḷakkavaccukkūṭam	Cen̲n̲apaṭṭaṇam	Māṇikkavācakar	Cupparāyavaiyar (Muttuccitamparavaiyar)	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	The publishing-house and editor columns appear to be transposed in the source (the press name is in the editor column). The firm has been assigned from the editor column; no editor has been assigned.	Cuntara Mutaliyār; Cupparāyavaiyar (Muttuccitamparavaiyar)	Caravaṇapperumāḷaiyar			
-T017	1836	Kantaralaṅkāram: mūlapāṭam: Cuppiramaṇṇiya cuvāmi varappiracātiyāyt Tiruvaṇṇāmalaiyilel̲untaruḷiyirunta Aruṇakirinātar aruḷicceytatu	Aruṇakirinātar	Kalvivilakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Aruṇakirinātar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						Second edition
-T019	1837	Kōvinta catakam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T020	1837	Pāṇṭināṭṭir̲ Ciṅkapurattilirukkir̲a Ulakammaik kalittur̲aiyantāti	Namaccivāyap Pulavar. Umāpati Mutaliyār; Kumāracuvāmippulavar	Kalviviḷakka Vaccukkūṭam	Umāpati Mutaliyār	Cen̲n̲apaṭṭaṇam	Namaccivāyap Pulavar	Kumāracuvāmippulavar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)		Umāpati Mutaliyār; Kumāracuvāmippulavar	Caravaṇapperumāḷaiyar			
-T023	1838	Maturai Aṅkayaṟkaṇṇammai allatu Mīnāṭciyammai piḷḷaittamil̲ mūlapāṭam	Kumarakurucuvāmi	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kumarakurucuvāmi	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T024	1838	Maturai Min̲āṭciyammai kaḷiveṇpā: ēlappāṭṭu	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam		Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T025	1838	Pañcatantirakatai	Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T026	1838	Nākama Kūḷappa Nāyakkan̲ kātal	Cupratīpak Kavirāyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Cupratīpak Kavirāyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T027	1838	Teyvappulamait Tiruvaḷḷuva nāyan̲ārāl aruḷicceyyappaṭṭa Tirukkur̲aṇ mūlamum Caravaṇaperumāḷaiyarāl ceyyappaṭṭa uraiyākiya Teḷiporuḷ viḷakkamum tiruvaḷḷuvamālaiyuraiyum.	Tiruvaḷḷuvar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar, Vicākapperumāḷ Aiyar	Cen̲n̲apaṭṭaṇam	Tiruvaḷḷuvar	Caravaṇapperumāḷaiyar; Vicākapperumāḷ Aiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T028	1838	Ariccantiracarittiram	Ācukavirājar	[Erscheinungsort nicht ermittelbar] Veerasamy Pillai	Caravaṇapperumāḷaiyar		Ācukavirājar	Caravaṇapperumāḷaiyar	Veerasamy Pillai	Place of publication not determinable according to the source catalogue.					
-T029	1839	Vināyakakavacam, Civakavacam, Cattikavacam, Caracuvatitōttiram, Ilakkumitōttiram.		Kalvi Viḷakkam Piras	Vicākapperumāḷ Aiyar	Cen̲n̲apaṭṭaṇam		Vicākapperumāḷ Aiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	No author recorded in the source.					
-T030	1839	Kōḷa tīpikai.	Caravaṇapperumāḷaiyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T031	1839	Paṇaviṭutūtu	Caravaṇapperumāḷaiyar	Kalviviḷakka Vaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam		Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Author not identified.					
-T032	1839	Avirōtavuntiyār	Cāntaliṅka Cuvāmikaḷ	[publisher not identified]	Caravaṇapperumāḷaiyar, Vicākapperumāḷaiyar, Appācāmimutaliyār, Nārāyaṇacāmimutaliyār	Cen̲n̲apaṭṭaṇam	Cāntaliṅka Cuvāmikaḷ	Caravaṇapperumāḷaiyar; Vicākapperumāḷ Aiyar; Appācāmi Mutaliyār; Nārāyaṇacāmi Mutaliyār							
-T033	1840	Tiruppulvayal Kumarēca catakam	Kurupātatācar	Appācāmi Mutaliyār, (Kalvi Viḷakkam Piras)	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kurupātatācar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Publishing house recorded as Appācāmi Mutaliyār with the Kalvi Viḷakkam press.					
-T034	1840	Māṇikkavācakaren̲r̲uval̲aṅkukin̲r̲a Tiruvātavūrarpurāṇam	Kaṭavuṇ Māmun̲ivar, Kumāracuvāmi Tēcikar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kaṭavuṇ Māmun̲ivar; Kumāracuvāmi Tēcikar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T035	1840	Paṭṭaṇattuppiḷḷaiyār aruḷicceyta Pāṭar̲r̲iraṭṭu	Paṭṭin̲attār	Kumarappa Mutaliyār, (Kalvi Viḷakka Accukkūṭam)	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Paṭṭin̲attār	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Publishing house recorded as Kumarappa Mutaliyār with the Kalvi Viḷakkam press.					
-T036	1840	Maturaiyar̲upattunān̲ku Tiruviḷaiyāṭar̲ Pōr̲r̲ikkali veṇpā	Parañcōti Mun̲ivar, Caravaṇapperumāḷaiyar, Tiyākarāya Mutaliyār, Nākūr	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Maturai	Parañcōti Mun̲ivar; Tiyākarāya Mutaliyār, Nākūr	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai						
-T037	1842	Naiṭatam: mūlamumuraiyum	Ativīrarāma Pāṇṭiyar, Kumāracuvāmi Tēcikar	Kalviviḷakka Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar; Kumāracuvāmi Tēcikar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						
-T038	1847	Teyvappulamait Tiruvaḷḷuvanāyan̲ārāl aruḷicceyappaṭṭa Tirukkur̲aḷ mūlamum	Tiruvaḷḷuvar, Parimēlal̲akar, Caravaṇapperumāḷaiyar, Cōmacuntara Upāttiyāyar	Pārativilāca Accukkūṭam	Caravaṇapperumāḷaiyar, Cōmacuntara Upāttiyāyar	Cen̲n̲apaṭṭaṇam	Tiruvaḷḷuvar; Parimēlal̲akar; Cōmacuntara Upāttiyāyar	Caravaṇapperumāḷaiyar; Cōmacuntara Upāttiyāyar	Pārativilāca Accukkūṭam						
-T039	1848	Ilakkaṇaccurukkam	Irāmān̲ucakavirāyar, Mukavai				Irāmān̲ucakavirāyar, Mukavai			No publishing house, editor or place recorded in the source.					
-T040	1850	Pirapuliṅkalīlai mūlamum	Civappirakācar, Caravaṇa Perumāḷ Aiyar	Accirpatippikkappaṭṭana		Cen̲n̲apaṭṭaṇam	Civappirakācar			The publishing-house column reads “Accirpatippikkappaṭṭana” (“printed at the press”), which is a phrase from the imprint rather than a press name; the firm is left unidentified. Caravaṇapperumāḷaiyar is recorded here as “Caravaṇa Perumāḷ Aiyar”.					
-T041	1851	Maṇavāḷa Nārāyaṇa catakam	Nārāyaṇa Pārati	Caupākkiyalakṣmivilāca Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Caravaṇapperumāḷaiyar	Caupākkiyalakṣmivilāca Accukkūṭam	Author recorded as “Nārāyaṇa Pārati”; identified here with Nārāyaṇa Pāratiyār, Veṇmaṇi (author of Kōvinta catakam, T019). Revise if these are different persons.					
-T042	1875	Cāntaliṅkacuvāmikaḷ tiruvāymalarntaruḷiya Vairākkiyacatakam mūlamum	Cāntaliṅka Cuvāmikaḷ, Caravaṇapperumāḷaiyar	Vivēkaviḷakka Accukkūṭam	Puracaipākkam Ēl̲umalaippiḷḷaiyavarkaḷatu	Cen̲n̲apaṭṭaṇam	Cāntaliṅka Cuvāmikaḷ	Ēl̲umalaip Piḷḷai, Puracaipākkam	Vivēkaviḷakka Accukkūṭam	The editor column holds an imprint phrase (“Puracaipākkam Ēl̲umalaippiḷḷaiyavarkaḷatu”, “of Ēl̲umalaip Piḷḷai of Puracaipākkam”); the name has been extracted from it.					
-T043	1878	Tāyumān̲a Cuvāmikaḷ tiruvāymalarntaruḷiya Tiruppāṭar̲r̲iraṭṭu	Tāyumān̲avar	Kalāratnākara Accukkūṭam	Ū. Puṣparataceṭṭiyārāl tamatu	Cen̲n̲apaṭṭaṇam	Tāyumān̲avar	Puṣparata Ceṭṭiyār, Ū.	Kalāratnākara Accukkūṭam	The editor column holds an imprint phrase (“Ū. Puṣparataceṭṭiyārāl tamatu”, “by Ū. Puṣparata Ceṭṭiyār, at his own…”); the name has been extracted from it.					
+id	year	title	author_recorded	publisher_recorded	editor_recorded	place	authors	editors	firm	note	publishers	supervising_editors	commentators	patrons	edition_type	title_page_image	title_page_tamil	title_page_translit	title_page_english
+T001	1832	Tur̲aimaṅkalam Civappirakācacuvamikaḷ aruḷicceyta Pal̲amalaiyantāti: Tirucentin̲irōṭṭaka yamakavantāti: mūla pāṭam	Civappirakācar	Vivēkakkalviccālai	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Civappirakācar	Caravaṇapperumāḷaiyar	Vivēkakkalviccālai										
+T002	1832	Tiruppukalūrantāti: mūlapāṭam	Ner̲kun̲r̲aivāṇa Mutaliyār	[publisher not identified]	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ner̲kun̲r̲aivāṇa Mutaliyār	Caravaṇapperumāḷaiyar											
+T003	1833	Aruṇakiriyantāti mūlapāṭam	Namaccivāyatēvar, Kukai	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Namaccivāyatēvar, Kukai	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T004	1833	Vākkuṇṭām, Nalval̲i, Nan̲n̲er̲i	Auvaiyār, Caravaṇapperumāḷaiyar	[publisher not identified]		Cen̲n̲apaṭṭaṇam	Auvaiyār												
+T005	1834	Tirumurukār̲r̲uppaṭai: mūlapāṭam / Tiruttaṇikai Nakkīrar	Nakkīrar, Naccin̲ārkkin̲iyar, Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nakkīrar; Naccin̲ārkkin̲iyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T006	1834	Tiruvaruṇaikkalampakam: mūlapāṭam	Ellappa Nāvalar, Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ellappa Nāvalar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T007	1835	Kantaralaṅkāram	Aruṇakirinātar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Aruṇakirinātar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						First edition				
+T008	1835	Tiruñān̲acampantacuvāmikaḷuṭaiya aruḷper̲r̲a Kaṇṇuṭaiya Vaḷḷalār aruḷicceyta Mayāpiralāpamum. Ar̲upattumūn̲r̲u nāyan̲māriloruvarākiya Aiyaṭikaḷ Kāṭavarkōnāyan̲ār aruḷicceyta Ksēttirat tiruveṇpāvum	Kaṇṇuṭaiya Vaḷḷalār, Aiyaṭikaḷ Kāṭavarkō Nāyan̲ār	Kalviviḷakkavaccukkūṭam	Campanta Caraṇālaya Svāmikaḷ. Kumarappa Mutaliyār, Cāram	Cen̲n̲apaṭṭaṇam	Kaṇṇuṭaiya Vaḷḷalār; Aiyaṭikaḷ Kāṭavarkō Nāyan̲ār	Campanta Caraṇālaya Svāmikaḷ; Kumarappa Mutaliyār, Cāram	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T009	1835	Aḷavaippeyart tokuti.	Caravaṇapperumāḷaiyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T010	1836	Tiruviriñcaimurukan̲ piḷḷaittamil̲	Mārkkacakāyatēvar, Varakavi	Aruṇācalatēcikar	Caravaṇapperumāḷaiyar		Mārkkacakāyatēvar, Varakavi	Caravaṇapperumāḷaiyar	Aruṇācalatēcikar	No place of publication recorded in the source.									
+T011	1836	Tirukkaruvaik kalittur̲aiyantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T012	1836	Veṇpāvantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T013	1836	Tirukkaruvaip patir̲r̲uppattantāti: mūlapāṭam	Ativīrarāma Pāṇṭiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T014	1836	Caturakiri ar̲appaḷīcuracatakam	Ampalavāṇak Kavirāyar, Cupparāyavaiyar (Muttuccitamparavaiyar)	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar, Cupparāyavaiyar	Cen̲n̲apaṭṭaṇam	Ampalavāṇak Kavirāyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)		Cupparāyavaiyar (Muttuccitamparavaiyar)								
+T016	1836	Tiruvācakam / Cupparāyavaiyar	Māṇikkavācakar, Cupparāyavaiyar, Cuntara Mutaliyār	Paṭṭāmpākkam Mēlaimaṭam Muttuccitamparavaiyar.	Kalviviḷakkavaccukkūṭam	Cen̲n̲apaṭṭaṇam	Māṇikkavācakar	Cupparāyavaiyar (Muttuccitamparavaiyar)	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	The publishing-house and editor columns appear to be transposed in the source (the press name is in the editor column). The firm has been assigned from the editor column; no editor has been assigned.	Cuntara Mutaliyār; Cupparāyavaiyar (Muttuccitamparavaiyar)	Caravaṇapperumāḷaiyar							
+T017	1836	Kantaralaṅkāram: mūlapāṭam: Cuppiramaṇṇiya cuvāmi varappiracātiyāyt Tiruvaṇṇāmalaiyilel̲untaruḷiyirunta Aruṇakirinātar aruḷicceytatu	Aruṇakirinātar	Kalvivilakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Aruṇakirinātar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)						Second edition				
+T019	1837	Kōvinta catakam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T020	1837	Pāṇṭināṭṭir̲ Ciṅkapurattilirukkir̲a Ulakammaik kalittur̲aiyantāti	Namaccivāyap Pulavar. Umāpati Mutaliyār; Kumāracuvāmippulavar	Kalviviḷakka Vaccukkūṭam	Umāpati Mutaliyār	Cen̲n̲apaṭṭaṇam	Namaccivāyap Pulavar	Kumāracuvāmippulavar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)		Umāpati Mutaliyār; Kumāracuvāmippulavar	Caravaṇapperumāḷaiyar							
+T023	1838	Maturai Aṅkayaṟkaṇṇammai allatu Mīnāṭciyammai piḷḷaittamil̲ mūlapāṭam	Kumarakurucuvāmi	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kumarakurucuvāmi	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Title page: Śālivāhana Śaka 1762, Viḷampi year, Kārttikai month (c. 1838–1840; "1840" handwritten on one copy). Price: 8 aṇā.	Caravaṇapperumāḷaiyar				Second edition	images/title_pages/T023.png	[ornamental border]\nஉ கணபதிதுணை.\n[short rule]\nமதுரை\nஅங்கயற்கண்ணம்மை\nஅல்லது\nமீனாக்ஷியம்மை\nபி ள் ளை த் த மி ழ்\nமூலபாடம்.\n[short rule]\nகுமரகுருசுவாமிகளால்\nஅருளிச்செய்யப்பட்டது.\n[ornamental rule]\nசரவணப்பெருமாளையரால்\nபரிசோதித்துச்\nசென்னபட்டணத்தில்\nதமது கல்விவிளக்கவச்சுக்கூடத்தில்\nபதிப்பிக்கப்பட்டது.\nஇரண்டாம்பதிப்பு.\n[short rule]\nசாலிவாகனசகாப்தம், ௧௭௬௨, விளம்பி ளு கார்த்திகை மீ\n[short rule]\nஇதன்விலை - அணா, அ.	[ornamental border]\nu kaṇapatituṇai.\n[short rule]\nmaturai\naṅkayaṟkaṇṇammai\nallatu\nmīṉākṣiyammai\npi ḷ ḷai t ta mi ḻ\nmūlapāṭam.\n[short rule]\nkumarakurucuvāmikaḷāl\naruḷicceyyappaṭṭatu.\n[ornamental rule]\ncaravaṇapperumāḷaiyarāl\nparicōtittuc\nceṉṉapaṭṭaṇattil\ntamatu kalviviḷakkavaccukkūṭattil\npatippikkappaṭṭatu.\niraṇṭāmpatippu.\n[short rule]\ncālīvākaṉacakāptam, 1762, viḷampi [varuṣam] kārttikai [mātam]\n[short rule]\nitaṉvilai - aṇā, 8.	Title: Maturai Aṅkayaṟkaṇṇammai allatu Mīṉākṣiyammai Piḷḷaittamiḻ Mūlapāṭam (Madurai Angayarkannammai or Minakshiyammai Pillaittamil: Original Text).\nAuthor: Kumaraguru Swamigal (Kumaraguruparar).\nEditor & Publisher: Saravanaperumal Aiyar (paricōtittuc — examined/edited).\nPress & Place: His own Kalvi Vilakka Accukkudam, Madras (Ceṉṉapaṭṭaṇam).\nEdition Type: Second Edition (iraṇṭāmpatippu); Original text (Mūlapāṭam).\nDate: Shalivahana Shaka 1762, Viḷampi year, month of Kārttikai (c. 1838–1840; "1840" is handwritten on one copy).\nPrice: 8 Annas (aṇā, 8).
+T024	1838	Maturai Min̲āṭciyammai kaḷiveṇpā: ēlappāṭṭu	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam		Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T025	1838	Pañcatantirakatai	Caravaṇapperumāḷaiyar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T026	1838	Nākama Kūḷappa Nāyakkan̲ kātal	Cupratīpak Kavirāyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Cupratīpak Kavirāyar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T027	1838	Teyvappulamait Tiruvaḷḷuva nāyan̲ārāl aruḷicceyyappaṭṭa Tirukkur̲aṇ mūlamum Caravaṇaperumāḷaiyarāl ceyyappaṭṭa uraiyākiya Teḷiporuḷ viḷakkamum tiruvaḷḷuvamālaiyuraiyum.	Tiruvaḷḷuvar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar, Vicākapperumāḷ Aiyar	Cen̲n̲apaṭṭaṇam	Tiruvaḷḷuvar	Caravaṇapperumāḷaiyar; Vicākapperumāḷ Aiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T028	1838	Ariccantiracarittiram	Ācukavirājar	[Erscheinungsort nicht ermittelbar] Veerasamy Pillai	Caravaṇapperumāḷaiyar		Ācukavirājar	Caravaṇapperumāḷaiyar	Veerasamy Pillai	Place of publication not determinable according to the source catalogue.									
+T029	1839	Vināyakakavacam, Civakavacam, Cattikavacam, Caracuvatitōttiram, Ilakkumitōttiram.		Kalvi Viḷakkam Piras	Vicākapperumāḷ Aiyar	Cen̲n̲apaṭṭaṇam		Vicākapperumāḷ Aiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	No author recorded in the source.									
+T030	1839	Kōḷa tīpikai.	Caravaṇapperumāḷaiyar	Kalvi Viḷakkam Piras	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Caravaṇapperumāḷaiyar		Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T031	1839	Paṇaviṭutūtu	Caravaṇapperumāḷaiyar	Kalviviḷakka Vaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam		Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Author not identified on the title page. Title page: Viḷampi year, Tai month (Jan–Feb 1839). Price: 8 aṇā. Requested by Ciṅkāra Mutaliyār (son of Aṇṇācāmi Mutaliyār of Pūmpāvai).	Caravaṇapperumāḷaiyar; Appācāmi Mutaliyār			Ciṅkāra Mutaliyār	First edition	images/title_pages/T031.png	[ornamental border]\nஉ\nகணபதி துணை.\n[ornamental rule]\nப ண வி டு தூ து.\n[ornamental rule]\nஇ ஃ து.\nதிருத்தணிகைக்\nகந்தப்பையர்குமாரர்\nசரவணப்பெருமாளையரால்\nபரிசோதிக்கப்பட்டு\nஇவராலும்\nபொய்கைப்பாக்கம்\nபழனியப்பமுதலியார்குமாரர்\nஅப்பாசாமி முதலியாராலும்\nபூம்பாவை\nஅண்ணாசாமிமுதலியார்குமாரர்\nசி ங் கா ர மு த லி யா ர்\nகேட்டுக்கொண்டபடி\nசென்னபட்டணத்தில் - கல்விவிளக்க வச்சுக்கூடத்தில்\nஅச்சிற்பதிப்பிக்கப்பட்டது.\n[short rule]\nவிளம்பி ளு தை மீ\nஇதன்விலை. அணா—அ.	[ornamental border]\nu\nkaṇapati tuṇai.\n[ornamental rule]\npa ṇa vi ṭu tū tu.\n[ornamental rule]\ni ḵ tu.\ntiruttaṇikaik\nkantappaiyarkumārar\ncaravaṇapperumāḷaiyarāl\nparicōtikkappaṭṭu\nivarālum\npoykaippākkam\npaḻaṉiyappamutaliyārkumārar\nappācāmi mutaliyārālum\npūmpāvai\naṇṇācāmimutaliyārkumārar\nci ṅ kā ra mu ta li yā r\nkēṭṭukkoṇṭapaṭi\nceṉṉapaṭṭaṇattil - kalviviḷakka vaccukkūṭattil\nacciṟpatippikkappaṭṭatu.\n[short rule]\nviḷampi [varuṣam] tai [mātam]\nitaṉvilai. aṇā—8.	Title: Paṇaviṭutūtu.\nAuthor: Not stated on the title page.\nEditor: Saravanaperumal Aiyar, son of Kandappa Aiyar of Tiruttanigai (paricōtikkappaṭṭu — examined/edited).\nSupervising / Co-Publishers: Saravanaperumal Aiyar and Appasami Mudaliar, son of Palaniyappa Mudaliar of Poykaippakkam.\nPatron / Requester: Singara Mudaliar, son of Annasami Mudaliar of Pumbavai (kēṭṭukkoṇṭapaṭi — at his request).\nPress & Place: Kalvi Vilakka Accukkudam (Press for the Illumination of Knowledge), Madras (Ceṉṉapaṭṭaṇam).\nEdition Type: Not specified (text; first edition).\nDate: Viḷampi year, month of Tai (January–February 1839).\nPrice: 8 Annas (aṇā—8).
+T032	1839	Avirōtavuntiyār	Cāntaliṅka Cuvāmikaḷ	[publisher not identified]	Caravaṇapperumāḷaiyar, Vicākapperumāḷaiyar, Appācāmimutaliyār, Nārāyaṇacāmimutaliyār	Cen̲n̲apaṭṭaṇam	Cāntaliṅka Cuvāmikaḷ	Caravaṇapperumāḷaiyar; Vicākapperumāḷ Aiyar; Appācāmi Mutaliyār; Nārāyaṇacāmi Mutaliyār											
+T033	1840	Tiruppulvayal Kumarēca catakam	Kurupātatācar	Appācāmi Mutaliyār, (Kalvi Viḷakkam Piras)	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kurupātatācar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Publishing house recorded as Appācāmi Mutaliyār with the Kalvi Viḷakkam press.									
+T034	1840	Māṇikkavācakaren̲r̲uval̲aṅkukin̲r̲a Tiruvātavūrarpurāṇam	Kaṭavuṇ Māmun̲ivar, Kumāracuvāmi Tēcikar	Kalviviḷakkavaccukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Kaṭavuṇ Māmun̲ivar; Kumāracuvāmi Tēcikar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T035	1840	Paṭṭaṇattuppiḷḷaiyār aruḷicceyta Pāṭar̲r̲iraṭṭu	Paṭṭin̲attār	Kumarappa Mutaliyār, (Kalvi Viḷakka Accukkūṭam)	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Paṭṭin̲attār	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)	Publishing house recorded as Kumarappa Mutaliyār with the Kalvi Viḷakkam press.									
+T036	1840	Maturaiyar̲upattunān̲ku Tiruviḷaiyāṭar̲ Pōr̲r̲ikkali veṇpā	Parañcōti Mun̲ivar, Caravaṇapperumāḷaiyar, Tiyākarāya Mutaliyār, Nākūr	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Maturai	Parañcōti Mun̲ivar; Tiyākarāya Mutaliyār, Nākūr	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai	Ār̲ukāṭu Mutturāmaliṅkam Piḷḷai										
+T037	1842	Naiṭatam: mūlamumuraiyum	Ativīrarāma Pāṇṭiyar, Kumāracuvāmi Tēcikar	Kalviviḷakka Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Ativīrarāma Pāṇṭiyar; Kumāracuvāmi Tēcikar	Caravaṇapperumāḷaiyar	Kalviviḷakka Accukkūṭam (Kalvi Viḷakkam Press)										
+T038	1847	Teyvappulamait Tiruvaḷḷuvanāyan̲ārāl aruḷicceyappaṭṭa Tirukkur̲aḷ mūlamum	Tiruvaḷḷuvar, Parimēlal̲akar, Caravaṇapperumāḷaiyar, Cōmacuntara Upāttiyāyar	Pārativilāca Accukkūṭam	Caravaṇapperumāḷaiyar, Cōmacuntara Upāttiyāyar	Cen̲n̲apaṭṭaṇam	Tiruvaḷḷuvar; Parimēlal̲akar; Cōmacuntara Upāttiyāyar	Caravaṇapperumāḷaiyar; Cōmacuntara Upāttiyāyar	Pārativilāca Accukkūṭam										
+T039	1848	Ilakkaṇaccurukkam	Irāmān̲ucakavirāyar, Mukavai				Irāmān̲ucakavirāyar, Mukavai			No publishing house, editor or place recorded in the source.									
+T040	1850	Pirapuliṅkalīlai mūlamum	Civappirakācar, Caravaṇa Perumāḷ Aiyar	Accirpatippikkappaṭṭana		Cen̲n̲apaṭṭaṇam	Civappirakācar			The publishing-house column reads “Accirpatippikkappaṭṭana” (“printed at the press”), which is a phrase from the imprint rather than a press name; the firm is left unidentified. Caravaṇapperumāḷaiyar is recorded here as “Caravaṇa Perumāḷ Aiyar”.									
+T041	1851	Maṇavāḷa Nārāyaṇa catakam	Nārāyaṇa Pārati	Caupākkiyalakṣmivilāca Accukkūṭam	Caravaṇapperumāḷaiyar	Cen̲n̲apaṭṭaṇam	Nārāyaṇa Pāratiyār, Veṇmaṇi	Caravaṇapperumāḷaiyar	Caupākkiyalakṣmivilāca Accukkūṭam	Author recorded as “Nārāyaṇa Pārati”; identified here with Nārāyaṇa Pāratiyār, Veṇmaṇi (author of Kōvinta catakam, T019). Revise if these are different persons.									
+T042	1875	Cāntaliṅkacuvāmikaḷ tiruvāymalarntaruḷiya Vairākkiyacatakam mūlamum	Cāntaliṅka Cuvāmikaḷ, Caravaṇapperumāḷaiyar	Vivēkaviḷakka Accukkūṭam	Puracaipākkam Ēl̲umalaippiḷḷaiyavarkaḷatu	Cen̲n̲apaṭṭaṇam	Cāntaliṅka Cuvāmikaḷ	Ēl̲umalaip Piḷḷai, Puracaipākkam	Vivēkaviḷakka Accukkūṭam	The editor column holds an imprint phrase (“Puracaipākkam Ēl̲umalaippiḷḷaiyavarkaḷatu”, “of Ēl̲umalaip Piḷḷai of Puracaipākkam”); the name has been extracted from it.									
+T043	1878	Tāyumān̲a Cuvāmikaḷ tiruvāymalarntaruḷiya Tiruppāṭar̲r̲iraṭṭu	Tāyumān̲avar	Kalāratnākara Accukkūṭam	Ū. Puṣparataceṭṭiyārāl tamatu	Cen̲n̲apaṭṭaṇam	Tāyumān̲avar	Puṣparata Ceṭṭiyār, Ū.	Kalāratnākara Accukkūṭam	The editor column holds an imprint phrase (“Ū. Puṣparataceṭṭiyārāl tamatu”, “by Ū. Puṣparata Ceṭṭiyār, at his own…”); the name has been extracted from it.									
+</script>
+
+<script type="text/plain" id="person-data">
+name	father	origin	lineage_note	source_titles
+Caravaṇapperumāḷaiyar	Kantappaiyar	Tiruttaṇikai		T031
+Appācāmi Mutaliyār	Paḻaṉiyappa Mutaliyār	Poykaippākkam		T031
+Ciṅkāra Mutaliyār	Aṇṇācāmi Mutaliyār	Pūmpāvai		T031
 </script>
 
 <script>
 (function(){
 "use strict";
 var UNID = "[publisher not identified]";
-var R = [], persons = {}, firms = {}, years = [];
+var R = [], persons = {}, personMeta = {}, firms = {}, years = [];
 var app = document.getElementById("app");
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -223,9 +249,25 @@ function parse(tsv){
       o[k] = o[k]? o[k].split(/\s*;\s*/):[];
     });
     o.firm = o.firm || UNID;
-    o._s = skey([o.title,o.author_recorded,o.editor_recorded,o.publisher_recorded,o.authors.join(" "),o.commentators.join(" "),o.editors.join(" "),o.supervising_editors.join(" "),o.publishers.join(" "),o.patrons.join(" "),o.edition_type,o.firm,o.place,o.year].join(" "));
+    o._s = skey([o.title,o.author_recorded,o.editor_recorded,o.publisher_recorded,o.authors.join(" "),o.commentators.join(" "),o.editors.join(" "),o.supervising_editors.join(" "),o.publishers.join(" "),o.patrons.join(" "),o.edition_type,o.firm,o.place,o.year,o.title_page_tamil,o.title_page_translit,o.title_page_english].join(" "));
     return o;
   });
+}
+function parsePersons(tsv){
+  var m = {};
+  if(!tsv) return m;
+  var lines = tsv.replace(/\r/g,"").split("\n").filter(function(l){return l.trim()!=="";});
+  if(!lines.length) return m;
+  var head = lines.shift().split("\t");
+  lines.forEach(function(l){
+    var c = l.split("\t"), o = {};
+    head.forEach(function(h,i){o[h]=(c[i]||"").trim();});
+    if(o.name){
+      o.source_titles = o.source_titles? o.source_titles.split(/\s*;\s*/):[];
+      m[o.name] = o;
+    }
+  });
+  return m;
 }
 function index(){
   persons = {}; firms = {}; var ys = {};
@@ -321,24 +363,65 @@ function title(id){
   if(i<0) return notFound();
   var r = R[i], prev = R[i-1], next = R[i+1];
   function row(k,v){return '<dt>'+k+'</dt><dd>'+(v||'<span style="color:var(--muted)">Not recorded</span>')+'</dd>';}
+  var hasTp = r.title_page_image || r.title_page_tamil || r.title_page_translit || r.title_page_english;
+  var metaHtml = '<dl>'+
+    row("Year of publication",'<a href="#/titles?year='+r.year+'">'+r.year+'</a>')+
+    row("Author(s)",personLinks(r.authors))+
+    row("Commentator(s)",personLinks(r.commentators))+
+    row("Editor(s)",personLinks(r.editors))+
+    row("Supervising editor(s)",personLinks(r.supervising_editors))+
+    row("Publisher(s)",personLinks(r.publishers))+
+    row("Patron(s)",personLinks(r.patrons))+
+    row("Edition type",esc(r.edition_type))+
+    row("Printing press",firmLink(r.firm))+
+    row("Place of publication",r.place? esc(r.place)+(fold(r.place).indexOf("cennapattanam")>-1?" (Madras)":""):"")+
+    '</dl><h2>As recorded in the source</h2><dl>'+
+    row("Author statement",esc(r.author_recorded))+
+    row("Publishing house",esc(r.publisher_recorded))+
+    row("Publisher / editor name",esc(r.editor_recorded))+
+    '</dl>'+(r.note?'<p class="note"><strong>Note.</strong> '+esc(r.note)+'</p>':"");
+  var tpSideHtml = "";
+  if(hasTp){
+    var fmt = function(s){return esc(String(s||"").replace(/\\n/g,"\n"));};
+    var panes = [];
+    if(r.title_page_tamil) panes.push({k:"ta",label:"Tamil",html:'<p class="tp-text ta">'+fmt(r.title_page_tamil)+'</p>'});
+    if(r.title_page_translit) panes.push({k:"tr",label:"Transliteration",html:'<p class="tp-text">'+fmt(r.title_page_translit)+'</p>'});
+    if(r.title_page_english) panes.push({k:"en",label:"English",html:'<p class="tp-text">'+fmt(r.title_page_english)+'</p>'});
+    var imgHtml = r.title_page_image
+      ? '<figure class="tp-img"><a href="'+esc(r.title_page_image)+'" target="_blank" rel="noopener"><img src="'+esc(r.title_page_image)+'" alt="Title page of '+esc(r.title)+'"></a><figcaption>Click image to open full size</figcaption></figure>'
+      : '<div class="tp-box"><p class="empty" style="margin:0;padding:8px 0">Title page image not yet uploaded.</p></div>';
+    var tabsHtml = panes.length
+      ? '<div class="tp-box"><div class="tp-tabs">'+panes.map(function(p,idx){return '<button type="button" class="pill'+(idx===0?" on":"")+'" data-tp="'+p.k+'">'+p.label+'</button>';}).join("")+(panes.length>1?'<button type="button" class="pill" data-tp="all">All</button>':"")+'</div><div id="tp-body">'+panes[0].html+'</div></div>'
+      : "";
+    tpSideHtml = '<aside class="tp-side"><h2>Title page</h2>'+imgHtml+tabsHtml+'</aside>';
+  }
   app.innerHTML = '<p><a class="back" href="#/titles">← All titles</a></p>'+
-  '<article class="record"><p class="eyebrow">Title record · '+esc(r.id)+'</p><h1>'+esc(r.title)+'</h1><dl>'+
-  row("Year of publication",'<a href="#/titles?year='+r.year+'">'+r.year+'</a>')+
-  row("Author(s)",personLinks(r.authors))+
-  row("Commentator(s)",personLinks(r.commentators))+
-  row("Editor(s)",personLinks(r.editors))+
-  row("Supervising editor(s)",personLinks(r.supervising_editors))+
-  row("Publisher(s)",personLinks(r.publishers))+
-  row("Patron(s)",personLinks(r.patrons))+
-  row("Edition type",esc(r.edition_type))+
-  row("Printing press",firmLink(r.firm))+
-  row("Place of publication",r.place? esc(r.place)+(fold(r.place).indexOf("cennapattanam")>-1?" (Madras)":""):"")+
-  '</dl><h2>As recorded in the source</h2><dl>'+
-  row("Author statement",esc(r.author_recorded))+
-  row("Publishing house",esc(r.publisher_recorded))+
-  row("Publisher / editor name",esc(r.editor_recorded))+
-  '</dl>'+(r.note?'<p class="note"><strong>Note.</strong> '+esc(r.note)+'</p>':"")+'</article>'+
+  '<article class="record"><p class="eyebrow">Title record · '+esc(r.id)+'</p><h1>'+esc(r.title)+'</h1>'+
+  (hasTp ? '<div class="record-split"><div class="record-meta">'+metaHtml+'</div>'+tpSideHtml+'</div>' : metaHtml)+
+  '</article>'+
   '<div class="pager"><span>'+(prev?'<a href="#/title/'+prev.id+'">← Previous record</a>':"")+'</span><span>'+(next?'<a href="#/title/'+next.id+'">Next record →</a>':"")+'</span></div>';
+  var tpBtns = app.querySelectorAll("[data-tp]");
+  if(tpBtns.length){
+    var fmt2 = function(s){return esc(String(s||"").replace(/\\n/g,"\n"));};
+    var map = {
+      ta: r.title_page_tamil?'<p class="tp-text ta">'+fmt2(r.title_page_tamil)+'</p>':"",
+      tr: r.title_page_translit?'<p class="tp-text">'+fmt2(r.title_page_translit)+'</p>':"",
+      en: r.title_page_english?'<p class="tp-text">'+fmt2(r.title_page_english)+'</p>':""
+    };
+    var allHtml = [
+      map.ta?'<p class="tp-sub">Tamil Transcription</p>'+map.ta:"",
+      map.tr?'<p class="tp-sub">Madras Lexicon Transliteration</p>'+map.tr:"",
+      map.en?'<p class="tp-sub">English Translation</p>'+map.en:""
+    ].filter(Boolean).join("");
+    tpBtns.forEach(function(btn){
+      btn.onclick = function(){
+        tpBtns.forEach(function(b){b.classList.remove("on");});
+        btn.classList.add("on");
+        var k = btn.getAttribute("data-tp");
+        document.getElementById("tp-body").innerHTML = k==="all"? allHtml : (map[k]||"");
+      };
+    });
+  }
 }
 
 function indexView(kind, params){
@@ -372,8 +455,15 @@ function indexView(kind, params){
 function person(name){
   var p = persons[name]; if(!p) return notFound();
   var all = p.a.concat(p.c,p.e,p.s,p.p,p.pa), ys = all.map(function(r){return r.year;});
+  var pm = personMeta[name];
+  var pmHtml = pm? '<div class="person-meta"><dl>'+
+    (pm.father?'<dt>Father</dt><dd>'+esc(pm.father)+'</dd>':"")+
+    (pm.origin?'<dt>Origin</dt><dd>'+esc(pm.origin)+'</dd>':"")+
+    (pm.lineage_note?'<dt>Lineage</dt><dd>'+esc(pm.lineage_note)+'</dd>':"")+
+    (pm.source_titles.length?'<dt>Attested on title page</dt><dd>'+pm.source_titles.map(function(tid){return '<a href="#/title/'+enc(tid)+'">'+esc(tid)+'</a>';}).join(", ")+'</dd>':"")+
+    '</dl></div>' : "";
   app.innerHTML = '<p><a class="back" href="#/persons">← All persons</a></p><p class="eyebrow">Person record</p><h1>'+esc(name)+'</h1>'+
-  '<p class="lede">Active in the database '+Math.min.apply(null,ys)+(Math.min.apply(null,ys)!==Math.max.apply(null,ys)?"–"+Math.max.apply(null,ys):"")+'.</p>'+
+  '<p class="lede">Active in the database '+Math.min.apply(null,ys)+(Math.min.apply(null,ys)!==Math.max.apply(null,ys)?"–"+Math.max.apply(null,ys):"")+'.</p>'+pmHtml+
   (p.a.length?'<h2>As author ('+p.a.length+')</h2>'+titleList(p.a.slice().sort(byYear)):"")+
   (p.c.length?'<h2>As commentator ('+p.c.length+')</h2>'+titleList(p.c.slice().sort(byYear)):"")+
   (p.e.length?'<h2>As editor ('+p.e.length+')</h2>'+titleList(p.e.slice().sort(byYear)):"")+
@@ -623,13 +713,14 @@ gq.oninput = gq.onsearch = function(){
   else go("/titles?q="+enc(gq.value));
   gq.focus();
 };
-function start(tsv){
-  R = parse(tsv); index();
+function start(tsv, ptsv){
+  R = parse(tsv); personMeta = parsePersons(ptsv); index();
   document.getElementById("span").textContent = years[0].y+"–"+years[years.length-1].y;
   fromUrl();
 }
 var embedded = document.getElementById("embedded-data").textContent.replace(/^\s+/,"");
-start(embedded);
+var pEl = document.getElementById("person-data");
+start(embedded, pEl? pEl.textContent.replace(/^\s+/,"") : "");
 })();
 </script>
 </body>
