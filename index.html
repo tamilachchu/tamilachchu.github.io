@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{
   --paper:#F8F6F1; --card:#F8F6F1; --panel:#EFECE4; --ink:#1C1B19; --muted:#5C5852; --rule:#D6D1C4;
@@ -174,6 +176,26 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-family:var(--sa
 .net-panel{border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
 .net-panel h2{margin:0 0 8px;font-size:1.2rem}
 .net-panel .eyebrow{margin-bottom:4px}
+.story-shell{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--rule);background:var(--paper);height:calc(100vh - 170px);min-height:620px;overflow:hidden}
+.story-side{background:var(--panel);border-right:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.story-steps{display:flex;gap:4px;flex-wrap:wrap}
+.story-scroll{padding:18px 20px;overflow-y:auto;flex:1}
+.story-chapter{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:16px}
+.story-chapter h2{margin:4px 0 8px;font-family:var(--serif);font-size:1.35rem;line-height:1.2}
+.story-chapter p{margin:0 0 10px;font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--ink)}
+.story-quote{border-left:2px solid var(--net-print);padding:6px 12px;margin:10px 0;background:var(--paper);font-size:.84rem;color:var(--muted)}
+.story-place{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;border-radius:2px}
+.story-place h3{margin:0 0 4px;font-family:var(--serif);font-size:1.15rem}
+.story-badge{display:inline-block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border:1px solid var(--rule);background:var(--panel);color:var(--muted);margin-bottom:6px}
+.story-badge.uncertain{border-style:dashed;border-color:var(--net-social);color:#8A6800}
+.story-map-wrap{position:relative;width:100%;height:100%;min-height:620px}
+#story-map{width:100%;height:100%;min-height:620px;background:#EFECE4}
+#story-map .leaflet-tile-pane{filter:grayscale(85%) sepia(24%) contrast(94%) brightness(102%)}
+.story-map-leg{position:absolute;left:14px;bottom:14px;z-index:500;background:var(--panel);border:1px solid var(--rule);padding:7px 11px;font-family:var(--sans);font-size:.73rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 14px}
+.story-map-leg span{display:inline-flex;align-items:center;gap:5px}
+.story-map-leg i{display:inline-block;width:10px;height:10px;border-radius:50%}
+@media (max-width:920px){.story-shell{grid-template-columns:1fr;height:auto}.story-map-wrap{height:480px}}
 .matrix-wrap{overflow-x:auto;border:1px solid var(--ink);background:#fff;margin-top:8px}
 .matrix{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.8rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:7px 9px}
@@ -215,6 +237,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-family:var(--sa
       <a href="#/persons" data-k="person">Persons</a>
       <a href="#/firms" data-k="firm">Printing Presses</a>
       <a href="#/network" data-k="network">Networks</a>
+      <a href="#/story" data-k="story">Story Map</a>
       <a href="#/about" data-k="about">About</a>
     </nav>
     <div class="gsearch"><input type="search" id="gq" placeholder="Search the database…" aria-label="Search the database" autocomplete="off"></div>
@@ -292,11 +315,35 @@ Akattīcuvara Mutaliyār		Periyapāḷaiyam	One of the patrons (pirapukkaḷ) wh
 Cōmacuntara Mutaliyār		Maṇṇipākkam		T004
 </script>
 
+<script type="text/plain" id="place-data">
+place	lat	lon	confidence	modern_id	note
+Cen̲n̲apaṭṭaṇam	13.0827	80.2707	attested	Chennai (Madras)	Primary printing hub: Vivēkakkalviccālai, Kalvi Viḷakka Accukkūṭam, Pārativilāca Accukkūṭam, and Irāmān̲ucakavirāyar Accukkūṭam.
+Tiruttaṇikai	13.1786	79.6114	attested	Tiruttani	Home lineage of Kantappaiyar, Caravaṇapperumāḷaiyar, Vicākapperumāḷ Aiyar, and Kantacuvāmi Aiyar.
+Kāñcīpuram	12.8342	79.7036	attested	Kanchipuram	Home of scholars Aruṇācalatēcikar (son of Caṇmukatēcikar) and Kumāracuvāmi Tēcikar / Kumāracuvāmippulavar.
+Pūmpāvai	13.0338	80.2687	attested	Mylapore area, Chennai	Identified near Mylapore; home of patron Ciṅkāra Mutaliyār (son of Aṇṇācāmi Mutaliyār).
+Poṉṉēri	13.3370	80.1945	attested	Ponneri	Home of publishers Appācāmi Mutaliyār and Cuntara Mutaliyār (sons of Kantappa Mutaliyār).
+Ciṉṉakāvaṇam	13.3465	80.1810	attested	Chinnakavanam (near Ponneri)	Home of patron Nārāyaṇacāmi Mutaliyār (son of Muttuccāmi Mutaliyār).
+Caitāpuram	13.0213	80.2231	attested	Saidapet, Chennai	Home of publisher Umāpati Mutaliyār (son of Aiyācāmi Mutaliyār, grandson of Āṇṭiyappa Mutaliyār).
+Pāṭi	13.0991	80.1870	attested	Padi, Chennai	Home of patron Teyvacikāmaṇi Mutaliyār (son of Cupparāya Mutaliyār).
+Periyapāḷaiyam	13.3106	80.0628	attested	Periyapalayam (Tiruvallur)	Home of patron Akattīcuvara Mutaliyār (T003).
+Śrīpūtūr	12.9675	79.9419	probable	Sriperumbudur (probable)	Likely Sriperumbudur; home of publisher Perumāḷ Nāyakar (son of Vēṅkaṭacāmi Nāyakar, T025).
+Poykaippākkam	12.0120	79.5640	attested	Poigaipakkam (Villupuram region)	Villupuram region temple village; home of publisher Appācāmi Mutaliyār (son of Paḻaṉiyappa Mutaliyār, T031).
+Kūṭalūr	11.7480	79.7714	uncertain	Cuddalore or Chengalpattu (uncertain)	Ambiguous identification: could refer either to Chengalpattu (12.69°N, 79.98°E) or Cuddalore (11.75°N, 79.77°E). Home of patron Taṇikācala Mutaliyār (T007).
+Maṇṇipākkam	12.8890	80.0820	uncertain	Vandalur/Tambaram or Thiruvarur (uncertain)	Ambiguous identification: could refer either to Manipakkam near Vandalur/Tambaram (12.89°N, 80.08°E) or Thiruvarur (10.77°N, 79.63°E). Home of patron Cōmacuntara Mutaliyār (T004).
+Paṭṭāmpākkam (Mēlaimaṭam)	11.7850	79.6220	attested	Pattampakkam (Cuddalore/Panruti)	Home of editor and publisher Cupparāyavaiyar (Muttuccitamparavaiyar, T014, T016).
+Tiruvāvaṭutuṟai Ātīṉam	11.0067	79.5758	attested	Thiruvavaduthurai Adheenam	Saiva monastic centre of consulting scholar Ampalavāṇat Tampirāṉ (T003).
+Tarumapuram Ātīṉam	11.0956	79.6695	attested	Dharmapuram Adheenam (Mayiladuthurai)	Saiva monastic centre of consulting scholar Ār̲umukat Tampirāṉ (T003).
+Tur̲aiyūr	11.1489	78.5944	attested	Thuraiyur	Origin of author Cāntaliṅka Cuvāmikaḷ (T032).
+Tiruppōrūr	12.7250	80.1869	attested	Thiruporur	Origin of commentator Citampara Cuvāmikaḷ (T032).
+Tur̲aimaṅkalam	11.2270	78.8430	attested	Thuraimangalam (Perambalur)	Origin of author Civappirakācar (T001).
+Mukavai	9.3639	78.8395	attested	Ramanathapuram (Mugavai)	Home of scholar and self-publishing printer Irāmān̲ucakavirāyar (T039).
+</script>
+
 <script>
 (function(){
 "use strict";
 var UNID = "[publisher not identified]";
-var R = [], persons = {}, personMeta = {}, firms = {}, years = [];
+var R = [], persons = {}, personMeta = {}, placeMeta = {}, firms = {}, years = [];
 var app = document.getElementById("app");
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -337,6 +384,22 @@ function parsePersons(tsv){
     if(o.name){
       o.source_titles = o.source_titles? o.source_titles.split(/\s*;\s*/):[];
       m[o.name] = o;
+    }
+  });
+  return m;
+}
+function parsePlaces(tsv){
+  var m = {};
+  if(!tsv) return m;
+  var lines = tsv.replace(/\r/g,"").split("\n").filter(function(l){return l.trim()!=="";});
+  if(!lines.length) return m;
+  var head = lines.shift().split("\t");
+  lines.forEach(function(l){
+    var c = l.split("\t"), o = {};
+    head.forEach(function(h,i){o[h]=(c[i]||"").trim();});
+    if(o.place){
+      o.lat = parseFloat(o.lat); o.lon = parseFloat(o.lon);
+      m[o.place] = o;
     }
   });
   return m;
@@ -1203,6 +1266,155 @@ function network(){
   document.getElementById("nmin").onchange = function(e){state.min = parseInt(e.target.value,10)||1; state.sel = null; draw();};
   draw();
 }
+function story(){
+  var CHAPTERS = [
+    {
+      kicker:"Overview · 1832–1850",
+      title:"Madras Print & Its Tamil Hinterland",
+      years:[1832,1850],
+      places:Object.keys(placeMeta),
+      body:"Almost every book in this database was printed in Madras (Ceṉṉapaṭṭaṇam), yet the editors, supervising scholars, publishers, and patrons came from 19 towns across Tamil Nadu. Explore the three historical stages below or click any pin on the map to inspect its people and editions.",
+      quote:"Indigo arcs trace scholarly &amp; editorial lineages; Ochre arcs trace patronage &amp; publishing networks; dashed rings mark uncertain place identifications."
+    },
+    {
+      kicker:"Stage 1 · 1832–1833",
+      title:"Vivēkakkalviccālai & Manuscript Collation",
+      years:[1832,1833],
+      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Tiruvāvaṭutuṟai Ātīṉam","Tarumapuram Ātīṉam","Periyapāḷaiyam","Maṇṇipākkam","Tur̲aimaṅkalam"],
+      body:"Early print begins with Caravaṇapperumāḷaiyar of Tiruttaṇikai serving as Head Tamil Scholar at Vivēkakkalviccālai in Madras (T001–T004). On T003 (1833 Aruṇakiriyantāti), manuscript collation (cuttapāṭam) brought together Kaveri-delta monastic scholars from Tiruvāvaṭutuṟai and Tarumapuram Ātīṉams alongside Periyapāḷaiyam patron Akattīcuvara Mutaliyār.",
+      quote:"T003 · 1833: Examined in the presence of Ampalavāṇat Tampirāṉ (Tiruvāvaṭutuṟai), Ār̲umukat Tampirāṉ (Tarumapuram), and Vicākapperumāḷ Aiyar (Tiruttaṇikai)."
+    },
+    {
+      kicker:"Stage 2 · 1834–1839",
+      title:"Kalvi Viḷakka Accukkūṭam & the Patronage Network",
+      years:[1834,1839],
+      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Pūmpāvai","Kūṭalūr","Kāñcīpuram","Pāṭi","Paṭṭāmpākkam (Mēlaimaṭam)","Poṉṉēri","Caitāpuram","Śrīpūtūr","Poykaippākkam","Ciṉṉakāvaṇam","Tur̲aiyūr","Tiruppōrūr"],
+      body:"Beginning with the press’s first 1834 imprints (T005, T006) through Caravaṇapperumāḷaiyar’s passing in 1839 (T030–T032), Kalvi Viḷakka Accukkūṭam produced 24 editions—drawing editors from Kāñcīpuram and Paṭṭāmpākkam and patronage from Madras and the Delta region.",
+      quote:"1834–1839 (24 titles): Spanning T005 (1834) to T030–T032 (1839), linking Tiruttaṇikai brothers with Pūmpāvai, Poṉṉēri, Poykaippākkam, Pāṭi, and Kāñcīpuram."
+    },
+    {
+      kicker:"Stage 3 · 1840–1850",
+      title:"After Caravaṇapperumāḷaiyar: Legacy & New Presses",
+      years:[1840,1850],
+      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Kāñcīpuram","Pūmpāvai","Mukavai"],
+      body:"After 1839, Caravaṇapperumāḷaiyar’s son Kantacuvāmi Aiyar carried the Tiruttaṇikai lineage into T037 (1842 Naiṭatam) with Kāñcīpuram and Pūmpāvai support. By 1847–1848, new presses emerged—Pārativilāca Accukkūṭam (T038) and Mukavai scholar Irāmān̲ucakavirāyar’s own press (T039).",
+      quote:"T039 · 1848: Mukavai Iyaṟṟamiḻāciriyar Irāmān̲ucakavirāyar composes Ilakkaṇaccurukkam and prints it at his own press."
+    }
+  ];
+
+  var cur = 0, selPlace = null;
+  app.innerHTML = '<div class="net-bleed"><div class="story-shell">'+
+    '<div class="story-side">'+
+      '<div class="story-nav"><div class="story-steps" id="st-btns"></div><div class="net-pills"><button type="button" class="pill" id="st-prev">Prev</button><button type="button" class="pill" id="st-next">Next</button></div></div>'+
+      '<div class="story-scroll" id="st-body"></div>'+
+    '</div>'+
+    '<div class="story-map-wrap"><div id="story-map"></div>'+
+      '<div class="story-map-leg"><span><i style="background:#A84A32"></i>Madras Press Hub</span><span><i style="background:#2F4858"></i>Scholar / Editor Origin</span><span><i style="background:#B58900"></i>Patron / Publisher Origin</span><span><i style="border:1.5px dashed #B58900;background:transparent"></i>Uncertain Location</span></div>'+
+    '</div>'+
+  '</div></div>';
+
+  var map = (typeof L !== "undefined")? L.map("story-map",{zoomControl:true}).setView([12.4,79.8], 8) : null;
+  if(map){
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
+      attribution:"Tiles &copy; Esri", maxZoom:16
+    }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{
+      maxZoom:16, opacity:0.85
+    }).addTo(map);
+    setTimeout(function(){ map.invalidateSize(); }, 120);
+  } else {
+    document.getElementById("story-map").innerHTML = '<p class="empty" style="padding:24px">Map library (Leaflet) could not load. Please check your internet connection and refresh.</p>';
+  }
+  var layerGrp = map? L.layerGroup().addTo(map) : null;
+
+  function placeRole(pl){
+    if(pl==="Cen̲n̲apaṭṭaṇam") return "hub";
+    var hasSch = false, hasPat = false;
+    Object.keys(personMeta).forEach(function(n){
+      if(personMeta[n].origin===pl && persons[n]){
+        var p = persons[n];
+        if(p.e.length + p.s.length + p.c.length > 0) hasSch = true;
+        if(p.pa.length + p.p.length > 0) hasPat = true;
+      }
+    });
+    return hasSch && !hasPat? "scholar" : (hasPat? "patron" : "scholar");
+  }
+
+  function renderChapter(){
+    var ch = CHAPTERS[cur];
+    document.getElementById("st-btns").innerHTML = CHAPTERS.map(function(c,i){
+      return '<button type="button" class="pill'+(i===cur?" on":"")+'" data-st="'+i+'">'+(i===0?"All":("Stage "+i))+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#st-btns button"),function(b){
+      b.onclick = function(){ cur = parseInt(b.getAttribute("data-st"),10); selPlace = null; renderChapter(); };
+    });
+
+    var placeHtml = "";
+    if(selPlace && placeMeta[selPlace]){
+      var pm = placeMeta[selPlace];
+      var ppl = Object.keys(personMeta).filter(function(n){return personMeta[n].origin===selPlace;});
+      var tidSet = {};
+      ppl.forEach(function(n){
+        personMeta[n].source_titles.forEach(function(id){tidSet[id]=1;});
+        if(persons[n]){
+          var po = persons[n];
+          po.a.concat(po.c,po.e,po.s,po.p,po.pa).forEach(function(r){tidSet[r.id]=1;});
+        }
+      });
+      var rows = R.filter(function(r){return (selPlace==="Cen̲n̲apaṭṭaṇam" || tidSet[r.id]) && r.year>=ch.years[0] && r.year<=ch.years[1];}).sort(byYear);
+      var confCls = pm.confidence==="uncertain"? " uncertain" : "";
+      placeHtml = '<div class="story-place">'+
+        '<span class="story-badge'+confCls+'">'+esc(pm.confidence)+' · '+esc(pm.modern_id)+'</span>'+
+        '<h3>'+esc(pm.place)+'</h3>'+
+        '<p style="font-size:.82rem;color:var(--muted);margin:4px 0 8px">'+esc(pm.note)+'</p>'+
+        (ppl.length?'<p class="also" style="margin:8px 0"><b>Persons</b> '+personLinks(ppl)+'</p>':"")+
+        (rows.length?titleList(rows.slice(0,12))+(rows.length>12?'<p class="empty" style="padding:8px 0">Showing 12 of '+rows.length+' titles in this stage.</p>':""):'<p class="empty" style="padding:8px 0">No titles in this stage.</p>')+
+        '</div>';
+    } else {
+      placeHtml = '<p class="empty" style="padding:8px 0">Click any town marker on the map to inspect its people, confidence note, and attested editions.</p>';
+    }
+
+    document.getElementById("st-body").innerHTML = '<div class="story-chapter">'+
+      '<p class="eyebrow">'+esc(ch.kicker)+'</p>'+
+      '<h2>'+esc(ch.title)+'</h2>'+
+      '<p>'+esc(ch.body)+'</p>'+
+      '<div class="story-quote">'+ch.quote+'</div>'+
+      '</div>'+placeHtml;
+
+    if(map && layerGrp){
+      layerGrp.clearLayers();
+      var mad = placeMeta["Cen̲n̲apaṭṭaṇam"];
+      var bounds = [];
+      ch.places.forEach(function(pl){
+        var pm = placeMeta[pl]; if(!pm) return;
+        bounds.push([pm.lat, pm.lon]);
+        var role = placeRole(pl);
+        var col = role==="hub"? "#A84A32" : (role==="patron"? "#B58900" : "#2F4858");
+        if(pl!=="Cen̲n̲apaṭṭaṇam" && mad){
+          L.polyline([[pm.lat,pm.lon],[mad.lat,mad.lon]],{
+            color:col, weight:pm.confidence==="uncertain"?1.5:2, opacity:0.55,
+            dashArray:pm.confidence==="uncertain"?"5 5":null
+          }).addTo(layerGrp);
+        }
+        var m = L.circleMarker([pm.lat, pm.lon],{
+          radius: pl==="Cen̲n̲apaṭṭaṇam"? 10 : (selPlace===pl? 9 : 6.5),
+          color: pm.confidence==="uncertain"? "#B58900" : "#F8F6F1",
+          weight: pm.confidence==="uncertain"? 2 : 1.5,
+          dashArray: pm.confidence==="uncertain"? "3 3" : null,
+          fillColor: col, fillOpacity: 0.92
+        }).addTo(layerGrp);
+        m.bindTooltip(esc(pm.place)+' ('+esc(pm.modern_id)+')', {direction:"top"});
+        m.on("click", function(){ selPlace = pl; renderChapter(); });
+      });
+      if(bounds.length && !selPlace) map.flyToBounds(bounds,{padding:[36,36], maxZoom:10, duration:0.6});
+    }
+  }
+
+  document.getElementById("st-prev").onclick = function(){ cur = (cur+CHAPTERS.length-1)%CHAPTERS.length; selPlace=null; renderChapter(); };
+  document.getElementById("st-next").onclick = function(){ cur = (cur+1)%CHAPTERS.length; selPlace=null; renderChapter(); };
+  renderChapter();
+}
+
 function about(){
   app.innerHTML = '<div class="prose"><p class="eyebrow">About</p><h1>About this database</h1>'+
   '<p>This database records '+R.length+' Tamil books printed between '+years[0].y+' and '+years[years.length-1].y+', nearly all at Cen̲n̲apaṭṭaṇam (Madras). Most were written, edited or commented on by Caravaṇapperumāḷaiyar, and the majority were issued from the Kalvi Viḷakkam press. Each <a href="#/titles">title</a> is linked to the <a href="#/persons">persons</a> who wrote, commented on or edited it and to the <a href="#/firms">printing press</a> that printed it.</p>'+
@@ -1238,6 +1450,7 @@ function render(path){
   else if(a==="firms") indexView("firm");
   else if(a==="firm") firm(b);
   else if(a==="network") network();
+  else if(a==="story") story();
   else if(a==="about") about();
   else notFound();
 }
@@ -1260,14 +1473,15 @@ gq.oninput = gq.onsearch = function(){
   else go("/titles?q="+enc(gq.value));
   gq.focus();
 };
-function start(tsv, ptsv){
-  R = parse(tsv); personMeta = parsePersons(ptsv); index();
+function start(tsv, ptsv, pltsv){
+  R = parse(tsv); personMeta = parsePersons(ptsv); placeMeta = parsePlaces(pltsv); index();
   document.getElementById("span").textContent = years[0].y+"–"+years[years.length-1].y;
   fromUrl();
 }
 var embedded = document.getElementById("embedded-data").textContent.replace(/^\s+/,"");
 var pEl = document.getElementById("person-data");
-start(embedded, pEl? pEl.textContent.replace(/^\s+/,"") : "");
+var plEl = document.getElementById("place-data");
+start(embedded, pEl? pEl.textContent.replace(/^\s+/,"") : "", plEl? plEl.textContent.replace(/^\s+/,"") : "");
 })();
 </script>
 </body>
