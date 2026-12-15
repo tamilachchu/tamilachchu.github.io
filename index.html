@@ -176,8 +176,11 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-family:var(--sa
 .net-panel{border:1px solid var(--rule);background:var(--panel);padding:18px 20px}
 .net-panel h2{margin:0 0 8px;font-size:1.2rem}
 .net-panel .eyebrow{margin-bottom:4px}
-.story-shell{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--rule);background:var(--paper);height:calc(100vh - 170px);min-height:620px;overflow:hidden}
-.story-side{background:var(--panel);border-right:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden}
+.story-shell{display:grid;grid-template-columns:46% 6px 1fr;border:1px solid var(--rule);background:var(--paper);height:calc(100vh - 170px);min-height:620px;overflow:hidden}
+.story-side{background:var(--panel);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.story-resizer{background:var(--rule);cursor:col-resize;position:relative;transition:background .15s}
+.story-resizer:hover,.story-resizer.drag{background:var(--ink)}
+.story-resizer::after{content:"";position:absolute;top:50%;left:2px;width:2px;height:28px;margin-top:-14px;background:var(--paper);border-radius:1px}
 .story-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--paper)}
 .story-steps{display:flex;gap:4px;flex-wrap:wrap}
 .story-scroll{padding:18px 20px;overflow-y:auto;flex:1}
@@ -195,7 +198,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-family:var(--sa
 .story-map-leg{position:absolute;left:14px;bottom:14px;z-index:500;background:var(--panel);border:1px solid var(--rule);padding:7px 11px;font-family:var(--sans);font-size:.73rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 14px}
 .story-map-leg span{display:inline-flex;align-items:center;gap:5px}
 .story-map-leg i{display:inline-block;width:10px;height:10px;border-radius:50%}
-@media (max-width:920px){.story-shell{grid-template-columns:1fr;height:auto}.story-map-wrap{height:480px}}
+@media (max-width:920px){.story-shell{grid-template-columns:1fr !important;height:auto}.story-resizer{display:none}.story-map-wrap{height:480px}}
 .matrix-wrap{overflow-x:auto;border:1px solid var(--ink);background:#fff;margin-top:8px}
 .matrix{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.8rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:7px 9px}
@@ -1266,48 +1269,108 @@ function network(){
   document.getElementById("nmin").onchange = function(e){state.min = parseInt(e.target.value,10)||1; state.sel = null; draw();};
   draw();
 }
-function story(){
-  var CHAPTERS = [
-    {
-      kicker:"Overview · 1832–1850",
-      title:"Madras Print & Its Tamil Hinterland",
-      years:[1832,1850],
-      places:Object.keys(placeMeta),
-      body:"Almost every book in this database was printed in Madras (Ceṉṉapaṭṭaṇam), yet the editors, supervising scholars, publishers, and patrons came from 19 towns across Tamil Nadu. Explore the three historical stages below or click any pin on the map to inspect its people and editions.",
-      quote:"Indigo arcs trace scholarly &amp; editorial lineages; Ochre arcs trace patronage &amp; publishing networks; dashed rings mark uncertain place identifications."
-    },
-    {
-      kicker:"Stage 1 · 1832–1833",
-      title:"Vivēkakkalviccālai & Manuscript Collation",
-      years:[1832,1833],
-      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Tiruvāvaṭutuṟai Ātīṉam","Tarumapuram Ātīṉam","Periyapāḷaiyam","Maṇṇipākkam","Tur̲aimaṅkalam"],
-      body:"Early print begins with Caravaṇapperumāḷaiyar of Tiruttaṇikai serving as Head Tamil Scholar at Vivēkakkalviccālai in Madras (T001–T004). On T003 (1833 Aruṇakiriyantāti), manuscript collation (cuttapāṭam) brought together Kaveri-delta monastic scholars from Tiruvāvaṭutuṟai and Tarumapuram Ātīṉams alongside Periyapāḷaiyam patron Akattīcuvara Mutaliyār.",
-      quote:"T003 · 1833: Examined in the presence of Ampalavāṇat Tampirāṉ (Tiruvāvaṭutuṟai), Ār̲umukat Tampirāṉ (Tarumapuram), and Vicākapperumāḷ Aiyar (Tiruttaṇikai)."
-    },
-    {
-      kicker:"Stage 2 · 1834–1839",
-      title:"Kalvi Viḷakka Accukkūṭam & the Patronage Network",
-      years:[1834,1839],
-      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Pūmpāvai","Kūṭalūr","Kāñcīpuram","Pāṭi","Paṭṭāmpākkam (Mēlaimaṭam)","Poṉṉēri","Caitāpuram","Śrīpūtūr","Poykaippākkam","Ciṉṉakāvaṇam","Tur̲aiyūr","Tiruppōrūr"],
-      body:"Beginning with the press’s first 1834 imprints (T005, T006) through Caravaṇapperumāḷaiyar’s passing in 1839 (T030–T032), Kalvi Viḷakka Accukkūṭam produced 24 editions—drawing editors from Kāñcīpuram and Paṭṭāmpākkam and patronage from Madras and the Delta region.",
-      quote:"1834–1839 (24 titles): Spanning T005 (1834) to T030–T032 (1839), linking Tiruttaṇikai brothers with Pūmpāvai, Poṉṉēri, Poykaippākkam, Pāṭi, and Kāñcīpuram."
-    },
-    {
-      kicker:"Stage 3 · 1840–1850",
-      title:"After Caravaṇapperumāḷaiyar: Legacy & New Presses",
-      years:[1840,1850],
-      places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Kāñcīpuram","Pūmpāvai","Mukavai"],
-      body:"After 1839, Caravaṇapperumāḷaiyar’s son Kantacuvāmi Aiyar carried the Tiruttaṇikai lineage into T037 (1842 Naiṭatam) with Kāñcīpuram and Pūmpāvai support. By 1847–1848, new presses emerged—Pārativilāca Accukkūṭam (T038) and Mukavai scholar Irāmān̲ucakavirāyar’s own press (T039).",
-      quote:"T039 · 1848: Mukavai Iyaṟṟamiḻāciriyar Irāmān̲ucakavirāyar composes Ilakkaṇaccurukkam and prints it at his own press."
-    }
-  ];
+function story(params){
+  var MODELS = {
+    a: [
+      {
+        kicker:"Overview · 1832–1850",
+        title:"Madras Print & Its Tamil Hinterland",
+        years:[1832,1850],
+        places:Object.keys(placeMeta),
+        body:"Almost every book in this database was printed in Madras (Ceṉṉapaṭṭaṇam), yet the editors, supervising scholars, publishers, and patrons came from 19 towns across Tamil Nadu. Explore the three historical stages below or click any pin on the map to inspect its people and editions.",
+        quote:"Indigo arcs trace scholarly &amp; editorial lineages; Ochre arcs trace patronage &amp; publishing networks; dashed rings mark uncertain place identifications."
+      },
+      {
+        kicker:"Stage 1 · 1832–1833",
+        title:"Vivēkakkalviccālai & Manuscript Collation",
+        years:[1832,1833],
+        places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Tiruvāvaṭutuṟai Ātīṉam","Tarumapuram Ātīṉam","Periyapāḷaiyam","Maṇṇipākkam","Tur̲aimaṅkalam"],
+        body:"Early print begins with Caravaṇapperumāḷaiyar of Tiruttaṇikai serving as Head Tamil Scholar at Vivēkakkalviccālai in Madras (T001–T004). On T003 (1833 Aruṇakiriyantāti), manuscript collation (cuttapāṭam) brought together Kaveri-delta monastic scholars from Tiruvāvaṭutuṟai and Tarumapuram Ātīṉams alongside Periyapāḷaiyam patron Akattīcuvara Mutaliyār.",
+        quote:"T003 · 1833: Examined in the presence of Ampalavāṇat Tampirāṉ (Tiruvāvaṭutuṟai), Ār̲umukat Tampirāṉ (Tarumapuram), and Vicākapperumāḷ Aiyar (Tiruttaṇikai)."
+      },
+      {
+        kicker:"Stage 2 · 1834–1839",
+        title:"Kalvi Viḷakka Accukkūṭam & the Patronage Network",
+        years:[1834,1839],
+        places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Pūmpāvai","Kūṭalūr","Kāñcīpuram","Pāṭi","Paṭṭāmpākkam (Mēlaimaṭam)","Poṉṉēri","Caitāpuram","Śrīpūtūr","Poykaippākkam","Ciṉṉakāvaṇam","Tur̲aiyūr","Tiruppōrūr"],
+        body:"Beginning with the press’s first 1834 imprints (T005, T006) through Caravaṇapperumāḷaiyar’s passing in 1839 (T030–T032), Kalvi Viḷakka Accukkūṭam produced 24 editions—drawing editors from Kāñcīpuram and Paṭṭāmpākkam and patronage from Madras and the Delta region.",
+        quote:"1834–1839 (24 titles): Spanning T005 (1834) to T030–T032 (1839), linking the Vīracaiva brothers with Pūmpāvai, Poṉṉēri, Poykaippākkam, Pāṭi, and Kāñcīpuram."
+      },
+      {
+        kicker:"Stage 3 · 1840–1850",
+        title:"After Caravaṇapperumāḷaiyar: Legacy & New Presses",
+        years:[1840,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Kāñcīpuram","Pūmpāvai","Mukavai"],
+        body:"After 1839, Caravaṇapperumāḷaiyar’s son Kantacuvāmi Aiyar carried the Tiruttaṇikai lineage into T037 (1842 Naiṭatam) with Kāñcīpuram and Pūmpāvai support. By 1847–1848, new presses emerged—Pārativilāca Accukkūṭam (T038) and Mukavai scholar Irāmān̲ucakavirāyar’s own press (T039).",
+        quote:"T039 · 1848: Mukavai Iyaṟṟamiḻāciriyar Irāmān̲ucakavirāyar composes Ilakkaṇaccurukkam and prints it at his own press."
+      }
+    ],
+    b: [
+      {
+        kicker:"Layer 1 of 4 · Textual Origins",
+        title:"Where the Classical Authors & Commentators Came From",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Tur̲aimaṅkalam","Tur̲aiyūr","Tiruppōrūr"],
+        body:"Standard library catalogs stop at the author. Isolating this layer shows the literary geography of older Tamil works (from Tur̲aimaṅkalam, Tur̲aiyūr, and Tiruppōrūr) that 19th-century editors chose to bring back into circulation.",
+        quote:"Title-page critique: Author-centric metadata shows where old texts originated, but hides who revived them in the 1830s–1840s."
+      },
+      {
+        kicker:"Layer 2 of 4 · Editorial Labor",
+        title:"Where the Editors & Collators Came From",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Kāñcīpuram","Tiruvāvaṭutuṟai Ātīṉam","Tarumapuram Ātīṉam","Paṭṭāmpākkam (Mēlaimaṭam)","Mukavai"],
+        body:"This layer maps the 19th-century textual scholars—the Vīracaiva brothers, Kāñcīpuram Tēcikars, Kaveri-delta Ātīṉam scholars, Paṭṭāmpākkam Cupparāyavaiyar, and Mukavai Irāmān̲ucakavirāyar—who collated manuscripts and proofread editions.",
+        quote:"Editors brought manuscripts from monastic and scholarly centres across Tamil Nadu into Madras printing houses."
+      },
+      {
+        kicker:"Layer 3 of 4 · Commissioning & Capital",
+        title:"Where the Patrons & Publishers Came From",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Pūmpāvai","Poṉṉēri","Ciṉṉakāvaṇam","Caitāpuram","Pāṭi","Periyapāḷaiyam","Poykaippākkam","Śrīpūtūr","Kūṭalūr","Maṇṇipākkam"],
+        body:"This layer isolates the patrons and publishers who financed and requested editions—clustering noticeably around Madras, Chingleput, Tiruvallur, and the Villupuram region.",
+        quote:"Without extracting patron and publisher lines from the title page, this entire social geography disappears."
+      },
+      {
+        kicker:"Layer 4 of 4 · Print Bottleneck",
+        title:"Where Print Happened: Madras Presses",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam"],
+        zoom:12,
+        body:"All three previous layers—older texts, mobile scholars, and regional patronage—funneled into a handful of Madras presses: Vivēkakkalviccālai, Kalvi Viḷakka Accukkūṭam, Pārativilāca Accukkūṭam, and Irāmān̲ucakavirāyar Accukkūṭam.",
+        quote:"Madras functioned as the single mechanical bottleneck for early 19th-century Tamil print."
+      }
+    ],
+    c: [
+      {
+        kicker:"Scale 1 of 2 · Regional Hinterland",
+        title:"The Madras–Chingleput–Kāñcīpuram Orbit (~70 km)",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Tiruttaṇikai","Kāñcīpuram","Poṉṉēri","Ciṉṉakāvaṇam","Periyapāḷaiyam","Pāṭi","Caitāpuram","Pūmpāvai","Śrīpūtūr","Tiruppōrūr","Maṇṇipākkam"],
+        body:"Zoomed into the northern Tamil hinterland: almost all commissioning patrons, local publishers, and the Tiruttaṇikai press-owning family lived within ~70 km of Madras, forming a tight regional print economy.",
+        quote:"Proximity to Madras enabled frequent collaboration, co-publishing, and personal patronage."
+      },
+      {
+        kicker:"Scale 2 of 2 · Beyond the Colonial Port City",
+        title:"Beyond the Port City: Delta & Southern Networks",
+        years:[1832,1850],
+        places:["Cen̲n̲apaṭṭaṇam","Poykaippākkam","Kūṭalūr","Paṭṭāmpākkam (Mēlaimaṭam)","Tiruvāvaṭutuṟai Ātīṉam","Tarumapuram Ātīṉam","Tur̲aiyūr","Tur̲aimaṅkalam","Mukavai"],
+        body:"Zooming out across Tamil Nadu reveals a striking contrast: while patronage clustered near Madras, manuscripts, classical authors, Ātīṉam consultants, and scholar-printers like Mukavai Irāmān̲ucakavirāyar connected Madras to the Kaveri delta and southern Tamil country.",
+        quote:"Comparing both scales shows who funded print locally versus whose scholarly authority traveled across regions."
+      }
+    ]
+  };
 
+  var mode = (params && MODELS[params.mode])? params.mode : "a";
   var cur = 0, selPlace = null;
-  app.innerHTML = '<div class="net-bleed"><div class="story-shell">'+
+  app.innerHTML = '<div class="net-bleed"><div class="story-shell" id="story-shell">'+
     '<div class="story-side">'+
-      '<div class="story-nav"><div class="story-steps" id="st-btns"></div><div class="net-pills"><button type="button" class="pill" id="st-prev">Prev</button><button type="button" class="pill" id="st-next">Next</button></div></div>'+
+      '<div class="story-nav" style="flex-direction:column;align-items:stretch;gap:8px">'+
+        '<div class="net-pills" id="st-modes"><button type="button" class="pill'+(mode==="a"?" on":"")+'" data-m="a">Model A: Chronological</button><button type="button" class="pill'+(mode==="b"?" on":"")+'" data-m="b">Model B: Title Page</button><button type="button" class="pill'+(mode==="c"?" on":"")+'" data-m="c">Model C: Two-Scale</button></div>'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="story-steps" id="st-btns"></div><div class="net-pills"><button type="button" class="pill" id="st-prev">Prev</button><button type="button" class="pill" id="st-next">Next</button></div></div>'+
+      '</div>'+
       '<div class="story-scroll" id="st-body"></div>'+
     '</div>'+
+    '<div class="story-resizer" id="story-resizer" title="Drag to resize text and map panels" role="separator" aria-orientation="vertical"></div>'+
     '<div class="story-map-wrap"><div id="story-map"></div>'+
       '<div class="story-map-leg"><span><i style="background:#A84A32"></i>Madras Press Hub</span><span><i style="background:#2F4858"></i>Scholar / Editor Origin</span><span><i style="background:#B58900"></i>Patron / Publisher Origin</span><span><i style="border:1.5px dashed #B58900;background:transparent"></i>Uncertain Location</span></div>'+
     '</div>'+
@@ -1341,9 +1404,10 @@ function story(){
   }
 
   function renderChapter(){
-    var ch = CHAPTERS[cur];
+    var CHAPTERS = MODELS[mode], ch = CHAPTERS[cur];
     document.getElementById("st-btns").innerHTML = CHAPTERS.map(function(c,i){
-      return '<button type="button" class="pill'+(i===cur?" on":"")+'" data-st="'+i+'">'+(i===0?"All":("Stage "+i))+'</button>';
+      var lbl = mode==="a"? (i===0?"All":"Stage "+i) : (mode==="b"? "Layer "+(i+1) : "Scale "+(i+1));
+      return '<button type="button" class="pill'+(i===cur?" on":"")+'" data-st="'+i+'">'+lbl+'</button>';
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("#st-btns button"),function(b){
       b.onclick = function(){ cur = parseInt(b.getAttribute("data-st"),10); selPlace = null; renderChapter(); };
@@ -1406,12 +1470,38 @@ function story(){
         m.bindTooltip(esc(pm.place)+' ('+esc(pm.modern_id)+')', {direction:"top"});
         m.on("click", function(){ selPlace = pl; renderChapter(); });
       });
-      if(bounds.length && !selPlace) map.flyToBounds(bounds,{padding:[36,36], maxZoom:10, duration:0.6});
+      if(bounds.length && !selPlace) map.flyToBounds(bounds,{paddingTopLeft:[28,28], paddingBottomRight:[12,28], maxZoom:ch.zoom||10, duration:0.6});
+      setTimeout(function(){ map.invalidateSize(); }, 60);
     }
   }
 
-  document.getElementById("st-prev").onclick = function(){ cur = (cur+CHAPTERS.length-1)%CHAPTERS.length; selPlace=null; renderChapter(); };
-  document.getElementById("st-next").onclick = function(){ cur = (cur+1)%CHAPTERS.length; selPlace=null; renderChapter(); };
+  Array.prototype.forEach.call(document.querySelectorAll("#st-modes button"),function(b){
+    b.onclick = function(){
+      mode = b.getAttribute("data-m"); cur = 0; selPlace = null;
+      Array.prototype.forEach.call(document.querySelectorAll("#st-modes button"),function(x){x.classList.toggle("on",x===b);});
+      renderChapter();
+    };
+  });
+  document.getElementById("st-prev").onclick = function(){ var L=MODELS[mode].length; cur = (cur+L-1)%L; selPlace=null; renderChapter(); };
+  document.getElementById("st-next").onclick = function(){ var L=MODELS[mode].length; cur = (cur+1)%L; selPlace=null; renderChapter(); };
+
+  var shell = document.getElementById("story-shell"), resizer = document.getElementById("story-resizer"), resizing = false;
+  resizer.onmousedown = function(ev){ ev.preventDefault(); resizing = true; resizer.classList.add("drag"); document.body.style.cursor="col-resize"; };
+  window.addEventListener("mousemove",function(ev){
+    if(!resizing) return;
+    var rect = shell.getBoundingClientRect();
+    var pct = ((ev.clientX - rect.left) / rect.width) * 100;
+    var minPct = Math.min(34, (320 / rect.width) * 100);
+    pct = Math.max(minPct, Math.min(46, pct));
+    shell.style.gridTemplateColumns = pct.toFixed(2)+"% 6px 1fr";
+    if(map) map.invalidateSize();
+  });
+  window.addEventListener("mouseup",function(){
+    if(!resizing) return;
+    resizing = false; resizer.classList.remove("drag"); document.body.style.cursor="";
+    if(map) map.invalidateSize();
+  });
+
   renderChapter();
 }
 
@@ -1450,7 +1540,7 @@ function render(path){
   else if(a==="firms") indexView("firm");
   else if(a==="firm") firm(b);
   else if(a==="network") network();
-  else if(a==="story") story();
+  else if(a==="story") story(params);
   else if(a==="about") about();
   else notFound();
 }
